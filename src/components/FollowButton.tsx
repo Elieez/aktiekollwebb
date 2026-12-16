@@ -125,7 +125,7 @@ export default function FollowButton({ companyId, companyName }: FollowButtonPro
                         ? "border-accent/40 bg-accent-dim text-accent hover:bg-accent/20"
                         : atLimit
                             ? "border-border bg-bg3 text-faint cursor-not-allowed"
-                            : "border-transparent bg-accent text-accent-ink hover:opacity-90"
+                            : "border-transparent bg-ink text-bg hover:opacity-90"
                 ].join(" ")}
             >
                 {isFollowing

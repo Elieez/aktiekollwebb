@@ -62,7 +62,7 @@ function DeleteAccountModal({
                                 </svg>
                             </div>
                             <div>
-                                <h2 className="font-display text-base font-bold text-ink">Radera ditt konto?</h2>
+                                <h2 className="text-[15px] font-semibold text-ink">Radera ditt konto?</h2>
                                 <p className="text-[13px] text-muted mt-0.5">Detta kan inte ångras.</p>
                             </div>
                         </div>
@@ -90,7 +90,7 @@ function DeleteAccountModal({
                             </button>
                             <button
                                 onClick={() => setStep("confirm-email")}
-                                className="flex-1 rounded-xl bg-sell hover:bg-sell/90 px-4 py-2.5 text-sm font-bold text-bg transition-colors cursor-pointer"
+                                className="flex-1 rounded-xl bg-sell hover:bg-sell/90 px-4 py-2.5 text-sm font-medium text-bg transition-colors cursor-pointer"
                             >
                                 Fortsätt
                             </button>
@@ -100,7 +100,7 @@ function DeleteAccountModal({
 
                 {step === "confirm-email" && (
                     <>
-                        <h2 className="font-display text-base font-bold text-ink">
+                        <h2 className="text-[15px] font-semibold text-ink">
                             Bekräfta med e-postadress
                         </h2>
                         <p className="text-sm text-muted">
@@ -132,7 +132,7 @@ function DeleteAccountModal({
                             <button
                                 onClick={handleRequestDeletion}
                                 disabled={!emailMatches || loading}
-                                className="flex-1 rounded-xl bg-sell hover:bg-sell/90 disabled:opacity-40 disabled:cursor-not-allowed px-4 py-2.5 text-sm font-bold text-bg transition-colors cursor-pointer"
+                                className="flex-1 rounded-xl bg-sell hover:bg-sell/90 disabled:opacity-40 disabled:cursor-not-allowed px-4 py-2.5 text-sm font-medium text-bg transition-colors cursor-pointer"
                             >
                                 Skicka bekräftelsemejl
                             </button>
@@ -155,7 +155,7 @@ function DeleteAccountModal({
                             </svg>
                         </div>
                         <div className="text-center space-y-2">
-                            <h2 className="font-display text-base font-bold text-ink">Kontrollera din inkorg</h2>
+                            <h2 className="text-[15px] font-semibold text-ink">Kontrollera din inkorg</h2>
                             <p className="text-sm text-muted">
                                 Vi har skickat en bekräftelänk till din e-post.
                                 Länken är giltig i 1 timme.
@@ -244,7 +244,7 @@ export default function SettingsPage() {
         <main className="min-h-screen py-10 px-4">
             <div className="mx-auto max-w-2xl space-y-10">
                 <div>
-                    <h1 className="font-display text-2xl font-bold text-ink">Inställningar</h1>
+                    <h1 className="headline text-[28px] text-ink">Inställningar</h1>
                     <p className="text-muted text-sm mt-1">Hantera ditt konto och dina inställningar.</p>
                 </div>
 
@@ -256,7 +256,7 @@ export default function SettingsPage() {
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={user.googleAvatar} alt="" className="h-12 w-12 rounded-full border border-border-soft" />
                         ) : (
-                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-bg4 text-muted font-display text-lg font-bold">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-bg4 text-muted headline text-[22px]">
                                 {(user.displayName ?? user.email ?? "?")[0]}
                             </div>
                         )}
@@ -357,7 +357,7 @@ export default function SettingsPage() {
                         <button
                             onClick={handleSavePrefs}
                             disabled={prefsSaving}
-                            className="rounded-xl bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed px-5 py-2.5 text-sm font-bold text-accent-ink transition-colors cursor-pointer"
+                            className="rounded-xl bg-ink hover:bg-ink/90 disabled:opacity-50 disabled:cursor-not-allowed px-5 py-2.5 text-sm font-medium text-bg transition-colors cursor-pointer"
                         >
                             {prefsSaving ? 'Sparar…' : 'Spara inställningar'}
                         </button>
@@ -386,7 +386,7 @@ export default function SettingsPage() {
                         </div>
                         <button
                             onClick={() => setShowDeleteModal(true)}
-                            className="shrink-0 rounded-xl border border-sell/30 bg-sell-dim px-4 py-2 text-[13px] font-bold text-sell hover:bg-sell/20 transition-colors cursor-pointer"
+                            className="shrink-0 rounded-xl border border-sell/30 bg-sell-dim px-4 py-2 text-[13px] font-medium text-sell hover:bg-sell/20 transition-colors cursor-pointer"
                         >
                             Radera konto
                         </button>

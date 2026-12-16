@@ -11,9 +11,9 @@ const changeTone: Record<Tone, string> = {
   flat: "text-faint",
 };
 
-export default function MostShortedCard({ items }: { items: ShortListItem[] }) {
+export default function MostShortedCard({ items, className = "" }: { items: ShortListItem[]; className?: string }) {
   return (
-    <div className="panel overflow-hidden">
+    <div className={`panel overflow-hidden ${className}`}>
       <PanelHeader
         title="Mest blankade"
         note="Andel av aktierna, ändring 30 dagar"
@@ -31,7 +31,7 @@ export default function MostShortedCard({ items }: { items: ShortListItem[] }) {
                 {cleanCompanyName(item.issuerName)}
               </span>
               <span className="shrink-0 text-right">
-                <span className="block font-mono text-[14px] font-semibold text-ink">
+                <span className="block font-mono text-[14px] font-medium text-ink">
                   {formatPercent(item.positionPercent)}
                 </span>
                 <span className={`block font-mono text-[12px] ${changeTone[c.tone]}`}>{c.text}</span>

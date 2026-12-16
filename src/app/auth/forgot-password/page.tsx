@@ -29,7 +29,7 @@ export default function ForgotPasswordPage() {
                     <Link href="/auth" className="text-[13px] text-faint hover:text-muted transition-colors">
                         ← Tillbaka till inloggning
                     </Link>
-                    <h1 className="font-display text-2xl font-bold text-ink mt-4 mb-1">Återställ lösenord</h1>
+                    <h1 className="headline text-[28px] text-ink mt-4 mb-1">Återställ lösenord</h1>
                     <p className="text-muted text-sm">
                         Ange din e-postadress så skickar vi en återställningslänk.
                     </p>
@@ -54,7 +54,7 @@ export default function ForgotPasswordPage() {
                         </div>
                         <button
                             type="submit" disabled={loading}
-                            className="w-full bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed text-accent-ink text-[15px] font-semibold py-3 rounded-xl transition-colors cursor-pointer"
+                            className="w-full bg-ink hover:bg-ink/90 disabled:opacity-50 disabled:cursor-not-allowed text-bg text-[14px] font-medium py-3 rounded-xl transition-colors cursor-pointer"
                         >
                             {loading ? "Skickar…" : "Skicka återställningslänk"}
                         </button>

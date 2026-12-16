@@ -52,7 +52,7 @@ export default function BevakningslistaPage() {
                 <div className="flex items-center gap-3">
                     <Bell className="h-6 w-6 text-accent" />
                     <div>
-                        <h1 className="font-display text-2xl font-bold text-ink">Bevakningslista</h1>
+                        <h1 className="headline text-[28px] text-ink">Bevakningslista</h1>
                         <p className="text-muted text-sm mt-0.5">
                             Du bevakar {companies.length} av max 3 bolag.
                         </p>

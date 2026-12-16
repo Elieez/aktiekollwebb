@@ -39,7 +39,7 @@ export default async function BlankningPage({
       <div className="mx-auto grid max-w-380 gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 space-y-5">
           <header>
-            <h1 className="font-display text-[clamp(28px,3.2vw,40px)] font-bold leading-tight tracking-[-0.02em] text-ink">
+            <h1 className="headline text-[clamp(28px,3.2vw,40px)] text-ink">
               Mest blankade aktier
             </h1>
             <p className="mt-2 max-w-[60ch] text-[16px] text-muted">

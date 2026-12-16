@@ -98,7 +98,7 @@ export default async function StockPage({ params }: PageProps) {
       { label: "Köp", cls: "bg-buy" },
       { label: "Sälj", cls: "bg-sell" },
       { label: "Teckning", cls: "bg-info" },
-      { label: "Tilldelning", cls: "bg-accent" },
+      { label: "Tilldelning", cls: "bg-faint" },
     ];
 
     return (
@@ -115,7 +115,7 @@ export default async function StockPage({ params }: PageProps) {
           {/* Stock header */}
           <section className="panel flex flex-col gap-5 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div className="min-w-0">
-              <h1 className="font-display text-[clamp(26px,3vw,34px)] font-bold leading-tight tracking-[-0.02em] text-ink">
+              <h1 className="headline text-[clamp(26px,3vw,34px)] text-ink">
                 {companyName}
               </h1>
               <p className="mt-1 flex items-center gap-2 text-[14px] text-muted">
@@ -126,7 +126,7 @@ export default async function StockPage({ params }: PageProps) {
 
             <div className="flex items-center gap-4">
               <div className="text-left sm:text-right">
-                <p className="font-mono text-[30px] font-bold leading-none text-ink">
+                <p className="font-mono text-[28px] font-medium leading-none text-ink">
                   {quote.regularMarketPrice?.toLocaleString('sv-SE')}
                   <span className="ml-1.5 text-[15px] font-medium text-muted">{quote.currency}</span>
                 </p>

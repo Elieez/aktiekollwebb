@@ -223,7 +223,7 @@ export function AuthStatus() {
         return (
             <Link
                 href="/auth"
-                className="inline-flex h-9 items-center rounded-lg bg-accent px-3.5 text-[14px] font-semibold text-accent-ink transition-opacity hover:opacity-90"
+                className="inline-flex h-9 items-center rounded-lg bg-ink px-3.5 text-[14px] font-medium text-bg transition-opacity hover:opacity-90"
             >
                 Logga in
             </Link>

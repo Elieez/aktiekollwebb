@@ -8,13 +8,14 @@ import PanelHeader from "@/components/PanelHeader";
 interface Props {
   buys: CompanyTradeCount[];
   sells: CompanyTradeCount[];
+  className?: string;
 }
 
 const stockHref = (symbol?: string | null) =>
   symbol && symbol !== "UNRESOLVED" ? `/stocks/${symbol.replace(/\.ST$/i, "")}.ST` : undefined;
 
 /** "Denna månad": the companies with most insider buys or sells, one list at a time. */
-export default function TradesCount({ buys, sells }: Props) {
+export default function TradesCount({ buys, sells, className = "" }: Props) {
   const [view, setView] = useState<"buy" | "sell">("buy");
   const companies = view === "buy" ? buys : sells;
   const bar = view === "buy" ? "bg-buy" : "bg-sell";
@@ -25,7 +26,7 @@ export default function TradesCount({ buys, sells }: Props) {
       type="button"
       aria-pressed={view === v}
       onClick={() => setView(v)}
-      className={`rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors cursor-pointer ${
+      className={`rounded-sm px-2.5 py-1 text-[13px] font-medium transition-colors cursor-pointer ${
         view === v ? "bg-bg2 text-ink shadow-sm" : "text-muted hover:text-ink"
       }`}
     >
@@ -34,9 +35,9 @@ export default function TradesCount({ buys, sells }: Props) {
   );
 
   return (
-    <div className="panel overflow-hidden">
+    <div className={`panel overflow-hidden ${className}`}>
       <PanelHeader title="Denna månad" note="Flest insideraffärer per bolag">
-        <div role="group" aria-label="Visa köp eller sälj" className="flex shrink-0 rounded-lg bg-bg3 p-0.5">
+        <div role="group" aria-label="Visa köp eller sälj" className="flex shrink-0 rounded bg-bg3 p-0.5">
           {tab("buy", "Köpta")}
           {tab("sell", "Sålda")}
         </div>
@@ -60,8 +61,8 @@ export default function TradesCount({ buys, sells }: Props) {
                       {company.transactionCount} st
                     </span>
                   </div>
-                  <div className="mt-1.5 h-1 rounded-full bg-bg3">
-                    <div className={`h-full rounded-full ${bar}`} style={{ width: `${(company.transactionCount / max) * 100}%` }} />
+                  <div className="mt-1.5 h-[3px] bg-bg3">
+                    <div className={`h-full ${bar}`} style={{ width: `${(company.transactionCount / max) * 100}%` }} />
                   </div>
                 </div>
               </>

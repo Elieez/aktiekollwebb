@@ -31,7 +31,7 @@ export default function ShortInterestSection({ data }: { data: ShortCompany | nu
       />
       <div className="space-y-5 px-4 py-5 sm:px-5">
         <div>
-          <p className="font-mono text-[30px] font-bold leading-tight text-ink">{percentText}</p>
+          <p className="font-mono text-[28px] font-medium leading-tight text-ink">{percentText}</p>
           <p className={`mt-0.5 font-mono text-[14px] font-medium ${toneClass[change.tone]}`}>
             {change.text}
             {change.text !== "–" && (

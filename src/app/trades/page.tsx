@@ -3,6 +3,7 @@ import TradesCount from "@/components/TradesCount";
 import TradesList from "@/components/TradesList";
 import BigTradesList from "@/components/BigTradesList";
 import Hero from "@/components/Hero";
+import TodayPanel from "@/components/TodayPanel";
 import MostShortedCard from "@/components/MostShortedCard";
 import { getMostShorted } from "@/lib/api/short-positions";
 
@@ -30,26 +31,42 @@ export default async function TradesPage() {
   const [recent, bigTrades, tradesCountBuy, tradesCountSell, stats, mostShorted] = await Promise.all([
     getInsiderTrades(1, SUMMARY_SIZE),
     getBigInsiderTrades(),
-    getCompanyTradesCountBuy(),
-    getCompanyTradesCountSell(),
+    getCompanyTradesCountBuy("top=5"),
+    getCompanyTradesCountSell("top=5"),
     getInsiderTradesStats(),
     getMostShorted("highest", 5),
   ]);
 
+  const hasShorts = !!mostShorted && mostShorted.items.length > 0;
+  // On small screens the overview is a swipeable row, so it doesn't push the trades far down.
+  const card = "w-[86%] shrink-0 snap-start sm:w-[calc(50%-0.5rem)] lg:w-auto";
+
   return (
     <Page className="min-h-screen">
-      <Hero stats={stats} recent={recent} />
+      <Hero />
 
-      <div className="mx-auto grid max-w-380 grid-cols-1 gap-6 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
-        <section id="affarer" aria-label="Senaste insideraffärer">
+      <div className="mx-auto max-w-380 px-4 pt-6 sm:px-8">
+        <div
+          role="region"
+          aria-label="Översikt"
+          tabIndex={0}
+          className={`no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:overflow-visible lg:px-0 ${
+            hasShorts ? "lg:grid-cols-3" : "lg:grid-cols-2"
+          }`}
+        >
+          <TodayPanel stats={stats} recent={recent} className={card} />
+          <TradesCount buys={tradesCountBuy} sells={tradesCountSell} className={card} />
+          {/* Hidden if the shorts API is unavailable */}
+          {hasShorts && <MostShortedCard items={mostShorted.items} className={card} />}
+        </div>
+      </div>
+
+      <div className="mx-auto grid max-w-380 grid-cols-1 gap-6 px-4 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <section id="affarer" aria-label="Senaste insideraffärer" className="min-w-0">
           <TradesList trades={recent.slice(0, LIST_SIZE)} enablePagination />
         </section>
-
-        <aside className="flex flex-col gap-6" aria-label="Topplistor">
+        <aside aria-label="Största affärerna">
           <BigTradesList trades={bigTrades} />
-          <TradesCount buys={tradesCountBuy} sells={tradesCountSell} />
-          {/* Hidden if the shorts API is unavailable */}
-          {mostShorted && mostShorted.items.length > 0 && <MostShortedCard items={mostShorted.items} />}
         </aside>
       </div>
     </Page>

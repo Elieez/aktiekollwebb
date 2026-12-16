@@ -29,7 +29,7 @@ export default function BigTradesList({ trades }: TopTradesProps) {
                 <div className="truncate text-[13px] text-faint">{trade.insiderName}</div>
               </div>
               <div className="shrink-0 text-right">
-                <div className={`font-mono text-[14px] font-semibold ${tone}`}>
+                <div className={`font-mono text-[14px] font-medium ${tone}`}>
                   {formatMoney(trade.price * trade.shares, trade.currency)}
                 </div>
                 <div suppressHydrationWarning className="text-[12px] text-faint">

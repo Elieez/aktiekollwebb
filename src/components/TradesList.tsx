@@ -24,7 +24,7 @@ const badgeClass = (type: string) => {
     case 'Förvärv':     return 'bg-buy-dim text-buy';
     case 'Avyttring':   return 'bg-sell-dim text-sell';
     case 'Teckning':    return 'bg-info-dim text-info';
-    case 'Tilldelning': return 'bg-accent-dim text-accent';
+    case 'Tilldelning': return 'bg-bg3 text-muted';
     default:            return 'bg-bg3 text-muted';
   }
 };
@@ -158,7 +158,7 @@ export default function TradesList({
                     </td>
 
                     <td className={td}>
-                      <span className={`inline-flex whitespace-nowrap rounded-md px-2 py-0.5 text-[13px] font-medium ${badgeClass(t.transactionType)}`}>
+                      <span className={`inline-flex whitespace-nowrap rounded px-1.5 py-0.5 text-[12px] font-medium ${badgeClass(t.transactionType)}`}>
                         <span className="sm:hidden">{shortType(t.transactionType)}</span>
                         <span className="hidden sm:inline">{t.transactionType}</span>
                       </span>

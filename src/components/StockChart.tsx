@@ -110,7 +110,7 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
       position: absolute;
       display: none;
       padding: 8px 12px;
-      border-radius: 8px;
+      border-radius: 4px;
       font-size: 12px;
       font-family: ${chartFont()};
       background: ${c.tooltipBg};

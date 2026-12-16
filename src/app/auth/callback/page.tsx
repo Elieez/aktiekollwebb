@@ -38,7 +38,7 @@ function OAuthCallbackContent() {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </div>
-                    <h1 className="font-display text-xl font-bold text-ink">Något gick fel</h1>
+                    <h1 className="headline text-[24px] text-ink">Något gick fel</h1>
                     <p className="text-muted text-sm">{error}</p>
                     <a href="/auth" className="inline-block mt-2 text-sm text-accent hover:text-accent/80 transition-colors font-medium">
                         Tillbaka till inloggning

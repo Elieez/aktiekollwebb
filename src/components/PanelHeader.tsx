@@ -17,7 +17,7 @@ export default function PanelHeader({ title, note, link, children, id, as: H = "
   return (
     <div className="flex items-start justify-between gap-4 border-b border-border px-4 py-3.5 sm:px-5">
       <div className="min-w-0">
-        <H id={id} className="text-[16px] font-semibold leading-tight text-ink">
+        <H id={id} className="text-[15px] font-semibold leading-tight text-ink">
           {title}
         </H>
         {note && <p className="mt-0.5 text-[13px] text-faint">{note}</p>}

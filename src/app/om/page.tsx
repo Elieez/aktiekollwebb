@@ -31,7 +31,7 @@ export default function OmPage() {
             {/* Hero */}
             <div className="border-b border-border">
                 <div className="mx-auto max-w-3xl px-4 sm:px-8 pt-14 pb-12">
-                    <h1 className="font-display text-[clamp(28px,4vw,48px)] font-bold leading-[1.1] tracking-[-0.03em] text-ink mb-4">
+                    <h1 className="headline text-[clamp(28px,4vw,48px)] text-ink mb-4">
                         Öppenhet kring insiderhandel på börsen
                     </h1>
                     <p className="max-w-[60ch] text-[17px] leading-relaxed text-muted">
@@ -47,10 +47,10 @@ export default function OmPage() {
                 {/* What is insider trading */}
                 <section className="space-y-4">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-dim">
-                            <Eye className="h-4 w-4 text-accent" />
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center text-muted">
+                            <Eye className="h-4 w-4 text-muted" />
                         </div>
-                        <h2 className="font-display text-lg font-bold text-ink">Vad är insynshandel?</h2>
+                        <h2 className="headline text-[22px] text-ink">Vad är insynshandel?</h2>
                     </div>
                     <div className="space-y-3 text-[16px] leading-[1.7] text-muted sm:pl-11">
                         <p>
@@ -71,10 +71,10 @@ export default function OmPage() {
                 {/* Why it matters */}
                 <section className="space-y-4">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-dim">
-                            <TrendingUp className="h-4 w-4 text-accent" />
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center text-muted">
+                            <TrendingUp className="h-4 w-4 text-muted" />
                         </div>
-                        <h2 className="font-display text-lg font-bold text-ink">Varför är det värdefullt?</h2>
+                        <h2 className="headline text-[22px] text-ink">Varför är det värdefullt?</h2>
                     </div>
                     <div className="space-y-3 text-[16px] leading-[1.7] text-muted sm:pl-11">
                         <p>
@@ -113,16 +113,16 @@ export default function OmPage() {
 
                 {/* Features */}
                 <section className="space-y-4">
-                    <h2 className="font-display text-lg font-bold text-ink">
+                    <h2 className="headline text-[22px] text-ink">
                         Vad kan du göra med AktieKoll?
                     </h2>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         {features.map(({ icon: Icon, title, body }) => (
                             <div key={title} className="panel p-5 space-y-3">
-                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-dim">
-                                    <Icon className="h-4 w-4 text-accent" />
+                                <div className="flex h-8 w-8 shrink-0 items-center justify-center text-muted">
+                                    <Icon className="h-4 w-4 text-muted" />
                                 </div>
-                                <h3 className="font-display text-[15px] font-semibold text-ink">{title}</h3>
+                                <h3 className="text-[15px] font-semibold text-ink">{title}</h3>
                                 <p className="text-[14px] leading-relaxed text-muted">{body}</p>
                             </div>
                         ))}
@@ -133,7 +133,7 @@ export default function OmPage() {
                 <section className="flex flex-col sm:flex-row gap-3">
                     <Link
                         href="/"
-                        className="inline-flex items-center justify-center rounded-xl bg-accent px-6 py-3 text-[15px] font-semibold text-accent-ink hover:opacity-90 transition-opacity"
+                        className="inline-flex items-center justify-center rounded-xl bg-ink px-6 py-3 text-[14px] font-medium text-bg hover:opacity-90 transition-opacity"
                     >
                         Se senaste transaktionerna
                     </Link>

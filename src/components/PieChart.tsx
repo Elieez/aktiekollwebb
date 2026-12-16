@@ -34,7 +34,7 @@ export default function PieChart({ data, title = 'Affärer senaste 12 mån' }: P
       >
         <div className="h-full w-full rounded-full" style={conicStyle} />
         <div className="absolute inset-4 flex flex-col items-center justify-center rounded-full bg-bg2">
-          <span className="font-mono text-[26px] font-bold leading-none text-ink">{total}</span>
+          <span className="font-mono text-[26px] font-medium leading-none text-ink">{total}</span>
           <span className="mt-1 text-[13px] text-muted">affärer</span>
         </div>
       </div>

@@ -2,75 +2,84 @@
 
 /*
   AktieKoll design tokens.
-  Direction: a market screen at night. A blue-black base with a brass accent
-  borrowed from trading terminals, kept well apart from the buy/sell colours so
-  that green and red only ever mean "köp" and "sälj".
+  Direction: the financial press, on a screen. Neutral graphite surfaces,
+  colour reserved for meaning (green = köp, red = sälj), one cool steel blue
+  for links, focus and the active page. Small radii, hairline borders,
+  a serif for page titles and a plain grotesk for data.
 */
 
 /* ── Dark mode (default) ─────────────────────────────────────── */
 @theme {
-  --color-bg:          #0c121c;
-  --color-bg2:         #121a27;
-  --color-bg3:         #182233;
-  --color-bg4:         #1f2b40;
+  --color-bg:          #0d1015;
+  --color-bg2:         #13171d;
+  --color-bg3:         #1a1f26;
+  --color-bg4:         #242a33;
 
-  --color-ink:         #e6ebf2;
-  --color-muted:       #94a0b3;
-  --color-faint:       #637087;
+  --color-ink:         #e7e9ec;
+  --color-muted:       #9aa1ab;
+  --color-faint:       #6c737e;
 
-  --color-accent:      #f0b44c;
-  --color-accent-ink:  #1b1305;
-  --color-accent-dim:  rgba(240, 180, 76, 0.13);
+  --color-accent:      #86a9e6;
+  --color-accent-ink:  #0d1015;
+  --color-accent-dim:  rgba(134, 169, 230, 0.12);
 
-  --color-buy:         #3ccf91;
-  --color-buy-dim:     rgba(60, 207, 145, 0.12);
-  --color-sell:        #ff7a63;
-  --color-sell-dim:    rgba(255, 122, 99, 0.12);
-  --color-info:        #7fa8ff;
-  --color-info-dim:    rgba(127, 168, 255, 0.12);
+  --color-buy:         #4dba89;
+  --color-buy-dim:     rgba(77, 186, 137, 0.12);
+  --color-sell:        #e66b5b;
+  --color-sell-dim:    rgba(230, 107, 91, 0.12);
+  --color-info:        #a898ec;
+  --color-info-dim:    rgba(168, 152, 236, 0.12);
 
-  --color-gold:        #f0b44c;
-  --color-silver:      #94a0b3;
-  --color-bronze:      #c08a5c;
+  --color-gold:        #c9a96e;
+  --color-silver:      #9aa1ab;
+  --color-bronze:      #b08566;
 
-  --color-border:      rgba(148, 170, 205, 0.10);
-  --color-border-soft: rgba(148, 170, 205, 0.18);
+  --color-border:      rgba(205, 213, 226, 0.09);
+  --color-border-soft: rgba(205, 213, 226, 0.16);
 
-  --font-display:      var(--font-schibsted);
-  --font-mono:         var(--font-schibsted);
-  --font-body:         var(--font-schibsted);
+  --font-display:      var(--font-newsreader), Georgia, serif;
+  --font-mono:         var(--font-plex);
+  --font-body:         var(--font-plex);
+
+  /* Tighter corners everywhere: data tools, not toys. */
+  --radius-sm:  2px;
+  --radius:     3px;
+  --radius-md:  4px;
+  --radius-lg:  5px;
+  --radius-xl:  6px;
+  --radius-2xl: 8px;
 }
 
 /* ── Light mode ──────────────────────────────────────────────── */
 .light {
   color-scheme: light;
 
-  --color-bg:          #f2f4f7;
+  --color-bg:          #f3f4f6;
   --color-bg2:         #ffffff;
-  --color-bg3:         #eceff4;
-  --color-bg4:         #e1e6ee;
+  --color-bg3:         #eef0f3;
+  --color-bg4:         #e2e5ea;
 
-  --color-ink:         #111a28;
-  --color-muted:       #4f5b6d;
-  --color-faint:       #7d889a;
+  --color-ink:         #15181d;
+  --color-muted:       #555c67;
+  --color-faint:       #858c97;
 
-  --color-accent:      #9a5d00;
+  --color-accent:      #2455b5;
   --color-accent-ink:  #ffffff;
-  --color-accent-dim:  rgba(201, 132, 18, 0.14);
+  --color-accent-dim:  rgba(36, 85, 181, 0.09);
 
-  --color-buy:         #0b8357;
-  --color-buy-dim:     rgba(11, 131, 87, 0.11);
-  --color-sell:        #c23a24;
-  --color-sell-dim:    rgba(194, 58, 36, 0.10);
-  --color-info:        #2f5fd0;
-  --color-info-dim:    rgba(47, 95, 208, 0.10);
+  --color-buy:         #0f7a4f;
+  --color-buy-dim:     rgba(15, 122, 79, 0.10);
+  --color-sell:        #b63b28;
+  --color-sell-dim:    rgba(182, 59, 40, 0.09);
+  --color-info:        #5a44b0;
+  --color-info-dim:    rgba(90, 68, 176, 0.09);
 
-  --color-gold:        #9a5d00;
-  --color-silver:      #4f5b6d;
-  --color-bronze:      #8a5a33;
+  --color-gold:        #8a6a2e;
+  --color-silver:      #555c67;
+  --color-bronze:      #7d5638;
 
-  --color-border:      rgba(17, 26, 40, 0.09);
-  --color-border-soft: rgba(17, 26, 40, 0.16);
+  --color-border:      rgba(21, 24, 29, 0.09);
+  --color-border-soft: rgba(21, 24, 29, 0.16);
 }
 
 /* ── Light mode: flip hardcoded white utilities ──────────────── */
@@ -89,25 +98,55 @@
 .panel {
   background-color: var(--color-bg2);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: 6px;
 }
 .light .panel,
 .light .card-shadow {
-  box-shadow: 0 1px 2px rgba(17, 26, 40, 0.05), 0 2px 8px rgba(17, 26, 40, 0.03);
+  box-shadow: 0 1px 2px rgba(21, 24, 29, 0.04);
 }
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+/* Primary actions are ink on paper, so colour stays reserved for data. */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 4px;
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.15s;
+}
+.btn-primary:hover { opacity: 0.88; }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-soft);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+.btn-secondary:hover { background-color: var(--color-bg3); }
 
 /* ── Font utilities ──────────────────────────────────────────── */
 @utility font-display {
   font-family: var(--font-display);
 }
 
-/* Figures use the text family (the old monospace face is gone). */
+/* Figures: the text family with aligned (tabular) digits. */
 @utility font-mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Aligned digits for columns of whole numbers. Schibsted's tabular set also
-   widens "," and ":", so keep this off times and decimals in running text. */
 @utility tnum {
   font-variant-numeric: tabular-nums;
 }
@@ -126,7 +165,7 @@ body {
   background-color: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.55;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
@@ -137,7 +176,7 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: 3px;
 }
 
 /* ── Scrollbar ───────────────────────────────────────────────── */
@@ -168,6 +207,15 @@ body {
 
 /* Hide the scrollbar on horizontally scrolling tab rows */
 .no-scrollbar { scrollbar-width: none; }
+
+/* Page titles in the serif, set tight like a headline */
+.headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* ── The one orchestrated moment: today's balance bar fills in ── */

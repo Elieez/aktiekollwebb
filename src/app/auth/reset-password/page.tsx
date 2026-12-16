@@ -54,7 +54,7 @@ function ResetPasswordContent() {
         <main className="flex min-h-screen items-center justify-center bg-bg p-6">
             <div className="max-w-sm w-full space-y-6">
                 <div>
-                    <h1 className="font-display text-2xl font-bold text-ink mb-1">Nytt lösenord</h1>
+                    <h1 className="headline text-[28px] text-ink mb-1">Nytt lösenord</h1>
                     <p className="text-muted text-sm">Välj ett nytt lösenord för ditt konto.</p>
                 </div>
 
@@ -84,7 +84,7 @@ function ResetPasswordContent() {
 
                     <button
                         type="submit" disabled={loading}
-                        className="w-full bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed text-accent-ink text-[15px] font-semibold py-3 rounded-xl transition-colors cursor-pointer"
+                        className="w-full bg-ink hover:bg-ink/90 disabled:opacity-50 disabled:cursor-not-allowed text-bg text-[14px] font-medium py-3 rounded-xl transition-colors cursor-pointer"
                     >
                         {loading ? "Sparar…" : "Spara nytt lösenord"}
                     </button>
