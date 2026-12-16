@@ -47,7 +47,7 @@ export default function BevakningslistaPage() {
     }
 
     return (
-        <main className="min-h-screen bg-bg py-12 px-4">
+        <main className="min-h-screen py-10 px-4">
             <div className="mx-auto max-w-2xl space-y-8">
                 <div className="flex items-center gap-3">
                     <Bell className="h-6 w-6 text-accent" />
@@ -66,18 +66,18 @@ export default function BevakningslistaPage() {
                 )}
 
                 {companies.length === 0 ? (
-                    <div className="rounded-2xl border border-white/[0.07] bg-bg2 p-10 text-center space-y-3">
+                    <div className="panel p-10 text-center space-y-3">
                         <BellOff className="mx-auto h-8 w-8 text-faint" />
                         <p className="text-muted text-sm">Du bevakar inga bolag ännu.</p>
                         <Link
                             href="/"
-                            className="inline-block text-xs font-semibold text-accent hover:text-accent/80 transition-colors"
+                            className="inline-block text-[14px] font-semibold text-accent hover:underline hover:underline-offset-4 transition-colors"
                         >
-                            Hitta bolag att bevaka →
+                            Hitta bolag att bevaka bland de senaste affärerna
                         </Link>
                     </div>
                 ) : (
-                    <section className="rounded-2xl border border-border bg-bg2 divide-y divide-border overflow-hidden">
+                    <section className="panel divide-y divide-border overflow-hidden">
                         {companies.map(company => (
                             <div
                                 key={company.companyId}
@@ -93,14 +93,14 @@ export default function BevakningslistaPage() {
                                         </span>
                                         <ExternalLink className="h-3 w-3 text-faint group-hover:text-accent transition-colors shrink-0" />
                                     </Link>
-                                    <p className="text-xs text-faint mt-0.5">{company.code}</p>
+                                    <p className="text-[13px] text-faint mt-0.5">{company.code}</p>
                                 </div>
 
                                 <button
                                     onClick={() => handleUnfollow(company.companyId)}
                                     disabled={unfollowing === company.companyId}
                                     aria-label={`Sluta bevaka ${company.name}`}
-                                    className="shrink-0 rounded-xl border border-sell/20 bg-bg px-3 py-1.5 text-xs font-semibold text-sell hover:bg-sell/10 disabled:opacity-50 disabled:cursor-wait transition-colors cursor-pointer"
+                                    className="shrink-0 rounded-xl border border-sell/20 bg-bg px-3 py-1.5 text-[13px] font-semibold text-sell hover:bg-sell/10 disabled:opacity-50 disabled:cursor-wait transition-colors cursor-pointer"
                                 >
                                     {unfollowing === company.companyId ? "Tar bort…" : "Ta bort"}
                                 </button>

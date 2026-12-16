@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cleanCompanyName } from "@/lib/utils";
 import type { ShortListItem } from "@/lib/types/ShortPosition";
 import {
   formatChange,
@@ -25,11 +26,11 @@ const insiderTone: Record<Tone, string> = {
 function Name({ item }: { item: ShortListItem }) {
   const href = stockHref(item.symbol);
   return href ? (
-    <Link href={href} className="font-medium text-ink hover:underline">
-      {item.issuerName}
+    <Link href={href} className="font-medium text-ink hover:underline hover:underline-offset-4">
+      {cleanCompanyName(item.issuerName)}
     </Link>
   ) : (
-    <span className="font-medium text-ink">{item.issuerName}</span>
+    <span className="font-medium text-ink">{cleanCompanyName(item.issuerName)}</span>
   );
 }
 
@@ -39,24 +40,24 @@ function Change({ item }: { item: ShortListItem }) {
   return (
     <div className="text-right">
       <div className={`font-mono ${changeTone[c.tone]}`}>{c.text}</div>
-      {since && <div className="text-[11px] text-faint">{since}</div>}
+      {since && <div className="text-[12px] text-faint">{since}</div>}
     </div>
   );
 }
 
 export default function ShortList({ items }: { items: ShortListItem[] }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-bg2 card-shadow">
+    <div className="panel overflow-hidden">
       {/* Table, sm and up */}
-      <table className="hidden w-full text-[13px] sm:table">
+      <table className="hidden w-full text-[14px] sm:table">
         <thead>
-          <tr className="border-b border-border bg-bg3 text-left font-display text-[11px] font-semibold uppercase tracking-widest text-muted">
-            <th className="w-10 px-3.5 py-3">#</th>
-            <th className="px-3.5 py-3">Bolag</th>
-            <th className="px-3.5 py-3 text-right">Blankning</th>
-            <th className="px-3.5 py-3 text-right">30 dagar</th>
-            <th className="px-3.5 py-3 text-right">Innehavare</th>
-            <th className="px-3.5 py-3 text-right">Insiders 90 d</th>
+          <tr className="border-b border-border text-left text-[13px] font-medium text-faint">
+            <th className="w-10 px-4 py-3 font-medium"><span className="sr-only">Placering</span></th>
+            <th className="px-4 py-3 font-medium">Bolag</th>
+            <th className="px-4 py-3 text-right font-medium">Blankning</th>
+            <th className="px-4 py-3 text-right font-medium">30 dagar</th>
+            <th className="px-4 py-3 text-right font-medium">Innehavare</th>
+            <th className="px-4 py-3 text-right font-medium">Insiders 90 d</th>
           </tr>
         </thead>
         <tbody>
@@ -67,18 +68,18 @@ export default function ShortList({ items }: { items: ShortListItem[] }) {
                 key={item.lei}
                 className="border-b border-border transition-colors duration-100 last:border-b-0 hover:bg-bg3"
               >
-                <td className="px-3.5 py-3 font-mono text-[11px] text-faint">{i + 1}</td>
-                <td className="px-3.5 py-3">
+                <td className="px-4 py-3 font-mono text-[13px] text-faint">{i + 1}</td>
+                <td className="px-4 py-3">
                   <Name item={item} />
                 </td>
-                <td className="px-3.5 py-3 text-right font-mono text-ink">
+                <td className="px-4 py-3 text-right font-mono text-ink">
                   {formatPercent(item.positionPercent)}
                 </td>
-                <td className="px-3.5 py-3">
+                <td className="px-4 py-3">
                   <Change item={item} />
                 </td>
-                <td className="px-3.5 py-3 text-right font-mono text-muted">{item.holderCount}</td>
-                <td className={`px-3.5 py-3 text-right font-mono ${insiderTone[ins.tone]}`}>
+                <td className="px-4 py-3 text-right font-mono text-muted">{item.holderCount}</td>
+                <td className={`px-4 py-3 text-right font-mono ${insiderTone[ins.tone]}`}>
                   {ins.text}
                 </td>
               </tr>
@@ -92,9 +93,9 @@ export default function ShortList({ items }: { items: ShortListItem[] }) {
         {items.map((item, i) => (
           <li
             key={item.lei}
-            className="flex items-center gap-2.5 border-b border-border px-3.5 py-3 text-[13px] last:border-b-0"
+            className="flex items-center gap-2.5 border-b border-border px-4 py-3 text-[14px] last:border-b-0"
           >
-            <span className="w-5 shrink-0 font-mono text-[11px] text-faint">{i + 1}</span>
+            <span className="w-5 shrink-0 font-mono text-[13px] text-faint">{i + 1}</span>
             <div className="min-w-0 flex-1 truncate">
               <Name item={item} />
             </div>

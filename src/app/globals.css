@@ -1,81 +1,99 @@
 @import "tailwindcss";
 
-/* ── Design tokens (dark mode defaults) ─────────────────────── */
+/*
+  AktieKoll design tokens.
+  Direction: a market screen at night. A blue-black base with a brass accent
+  borrowed from trading terminals, kept well apart from the buy/sell colours so
+  that green and red only ever mean "köp" and "sälj".
+*/
+
+/* ── Dark mode (default) ─────────────────────────────────────── */
 @theme {
-  --color-bg:          #0b0d0f;
-  --color-bg2:         #111316;
-  --color-bg3:         #181b1f;
-  --color-bg4:         #1f2228;
+  --color-bg:          #0c121c;
+  --color-bg2:         #121a27;
+  --color-bg3:         #182233;
+  --color-bg4:         #1f2b40;
 
-  --color-ink:         #f0ede8;
-  --color-muted:       #8a8a8a;
-  --color-faint:       #555555;
+  --color-ink:         #e6ebf2;
+  --color-muted:       #94a0b3;
+  --color-faint:       #637087;
 
-  --color-accent:      #c8f04d;
-  --color-accent-dim:  rgba(200, 240, 77, 0.12);
+  --color-accent:      #f0b44c;
+  --color-accent-ink:  #1b1305;
+  --color-accent-dim:  rgba(240, 180, 76, 0.13);
 
-  --color-buy:         #4deba8;
-  --color-buy-dim:     rgba(77, 235, 168, 0.10);
-  --color-sell:        #f06b4d;
-  --color-sell-dim:    rgba(240, 107, 77, 0.10);
+  --color-buy:         #3ccf91;
+  --color-buy-dim:     rgba(60, 207, 145, 0.12);
+  --color-sell:        #ff7a63;
+  --color-sell-dim:    rgba(255, 122, 99, 0.12);
+  --color-info:        #7fa8ff;
+  --color-info-dim:    rgba(127, 168, 255, 0.12);
 
-  --color-gold:        #f0c94d;
-  --color-silver:      #9ba3b0;
-  --color-bronze:      #a07050;
+  --color-gold:        #f0b44c;
+  --color-silver:      #94a0b3;
+  --color-bronze:      #c08a5c;
 
-  --color-border:      rgba(255, 255, 255, 0.07);
-  --color-border-soft: rgba(255, 255, 255, 0.12);
+  --color-border:      rgba(148, 170, 205, 0.10);
+  --color-border-soft: rgba(148, 170, 205, 0.18);
 
-  --font-display:      var(--font-syne);
-  --font-mono:         var(--font-dm-mono);
-  --font-body:         var(--font-dm-sans);
+  --font-display:      var(--font-schibsted);
+  --font-mono:         var(--font-schibsted);
+  --font-body:         var(--font-schibsted);
 }
 
 /* ── Light mode ──────────────────────────────────────────────── */
 .light {
   color-scheme: light;
 
-  --color-bg:          #f8f9fa;
+  --color-bg:          #f2f4f7;
   --color-bg2:         #ffffff;
-  --color-bg3:         #f1f3f5;
-  --color-bg4:         #e9ecef;
+  --color-bg3:         #eceff4;
+  --color-bg4:         #e1e6ee;
 
-  --color-ink:         #1a1816;
-  --color-muted:       #6b6560;
-  --color-faint:       #a09890;
+  --color-ink:         #111a28;
+  --color-muted:       #4f5b6d;
+  --color-faint:       #7d889a;
 
-  --color-accent:      #16a34a;
-  --color-accent-dim:  rgba(22, 163, 74, 0.12);
+  --color-accent:      #9a5d00;
+  --color-accent-ink:  #ffffff;
+  --color-accent-dim:  rgba(201, 132, 18, 0.14);
 
-  --color-buy:         #16a34a;
-  --color-buy-dim:     rgba(22, 163, 74, 0.12);
-  --color-sell:        #c43918;
-  --color-sell-dim:    rgba(196, 57, 24, 0.10);
+  --color-buy:         #0b8357;
+  --color-buy-dim:     rgba(11, 131, 87, 0.11);
+  --color-sell:        #c23a24;
+  --color-sell-dim:    rgba(194, 58, 36, 0.10);
+  --color-info:        #2f5fd0;
+  --color-info-dim:    rgba(47, 95, 208, 0.10);
 
-  --color-gold:        #9a6b00;
-  --color-silver:      #636c75;
-  --color-bronze:      #7a4f2a;
+  --color-gold:        #9a5d00;
+  --color-silver:      #4f5b6d;
+  --color-bronze:      #8a5a33;
 
-  --color-border:      rgba(0, 0, 0, 0.08);
-  --color-border-soft: rgba(0, 0, 0, 0.14);
+  --color-border:      rgba(17, 26, 40, 0.09);
+  --color-border-soft: rgba(17, 26, 40, 0.16);
 }
 
 /* ── Light mode: flip hardcoded white utilities ──────────────── */
 .light {
-  & .border-white\/\[0\.07\]        { border-color: rgba(0, 0, 0, 0.08); }
-  & .border-white\/10               { border-color: rgba(0, 0, 0, 0.10); }
-  & .hover\:border-white\/12:hover  { border-color: rgba(0, 0, 0, 0.14); }
-  & .hover\:border-white\/20:hover  { border-color: rgba(0, 0, 0, 0.22); }
-  & .bg-white\/6                    { background-color: rgba(0, 0, 0, 0.05); }
-  & .bg-bg\/60                      { background-color: rgba(248, 249, 250, 0.88); }
+  & .border-white\/\[0\.07\]        { border-color: var(--color-border); }
+  & .border-white\/10               { border-color: var(--color-border-soft); }
+  & .hover\:border-white\/12:hover  { border-color: var(--color-border-soft); }
+  & .hover\:border-white\/20:hover  { border-color: rgba(17, 26, 40, 0.24); }
+  & .bg-white\/6                    { background-color: rgba(17, 26, 40, 0.05); }
 }
 
-/* ── Light mode: card elevation ──────────────────────────────── */
-.light .card-shadow {
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+/* ── Surfaces ────────────────────────────────────────────────── */
+/* One panel style for every data block: a flat surface with a hairline
+   border. Light mode adds a faint lift so white panels separate from the
+   grey page. */
+.panel {
+  background-color: var(--color-bg2);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
 }
-.light .card-shadow:hover {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+.light .panel,
+.light .card-shadow {
+  box-shadow: 0 1px 2px rgba(17, 26, 40, 0.05), 0 2px 8px rgba(17, 26, 40, 0.03);
 }
 
 /* ── Font utilities ──────────────────────────────────────────── */
@@ -83,8 +101,15 @@
   font-family: var(--font-display);
 }
 
+/* Figures use the text family (the old monospace face is gone). */
 @utility font-mono {
   font-family: var(--font-mono);
+}
+
+/* Aligned digits for columns of whole numbers. Schibsted's tabular set also
+   widens "," and ":", so keep this off times and decimals in running text. */
+@utility tnum {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── Base ────────────────────────────────────────────────────── */
@@ -94,14 +119,15 @@ a {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
 }
 
 body {
   background-color: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.55;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -111,73 +137,62 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 /* ── Scrollbar ───────────────────────────────────────────────── */
 .dark-scrollbar::-webkit-scrollbar { width: 8px; }
 .dark-scrollbar::-webkit-scrollbar-track { background: transparent; }
 .dark-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(148, 170, 205, 0.14);
   border-radius: 8px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 .dark-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(148, 170, 205, 0.26);
 }
 .dark-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  scrollbar-color: rgba(148, 170, 205, 0.2) transparent;
 }
-
 .light .dark-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.12);
+  background-color: rgba(17, 26, 40, 0.14);
 }
 .light .dark-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 0, 0, 0.22);
+  background-color: rgba(17, 26, 40, 0.24);
 }
 .light .dark-scrollbar {
-  scrollbar-color: rgba(0, 0, 0, 0.14) transparent;
+  scrollbar-color: rgba(17, 26, 40, 0.16) transparent;
 }
 
-/* ── Ticker animation ────────────────────────────────────────── */
-@keyframes ticker {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+/* Hide the scrollbar on horizontally scrolling tab rows */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ── The one orchestrated moment: today's balance bar fills in ── */
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
 }
-.ticker-animate {
-  animation: ticker 30s linear infinite;
-}
-.ticker-track {
-  animation: ticker 55s linear infinite;
-}
-.ticker:hover .ticker-track {
-  animation-play-state: paused;
+.balance-fill {
+  transform-origin: left center;
+  animation: grow-x 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
-/* ── Pulse dot ───────────────────────────────────────────────── */
-@keyframes live-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.4; transform: scale(1.5); }
-}
-
-/* ── Entrance animations ─────────────────────────────────────── */
+/* Used when the person switches between forms (log in / create account) */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-.fade-up       { animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.fade-up-delay { animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
-.fade-in       { animation: fadeIn 0.3s ease both; }
+.fade-up { animation: fadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
-/* ── Responsive ──────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .header {
-    grid-template-columns: 1fr;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .balance-fill { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

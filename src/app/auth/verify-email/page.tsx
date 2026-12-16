@@ -49,7 +49,7 @@ function VerifyEmailContent() {
                         </div>
                         <h1 className="font-display text-xl font-bold text-ink">E-post verifierad</h1>
                         <p className="text-muted text-sm">{message}</p>
-                        <Link href="/auth" className="inline-block mt-2 bg-accent hover:bg-accent/90 text-bg font-display text-[13px] font-bold uppercase tracking-[0.06em] px-6 py-2.5 rounded-xl transition-colors">
+                        <Link href="/auth" className="inline-block mt-2 bg-accent hover:bg-accent/90 text-accent-ink text-[15px] font-semibold px-6 py-2.5 rounded-xl transition-colors">
                             Logga in
                         </Link>
                     </>

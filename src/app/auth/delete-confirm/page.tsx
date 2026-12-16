@@ -66,15 +66,15 @@ function DeleteConfirmContent() {
 
                 <form onSubmit={onSubmit} className="space-y-4">
                     <div>
-                        <label className="block font-display text-[12px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">
+                        <label className="block text-[14px] font-semibold text-muted mb-2">
                             Lösenord (om du har ett)
                         </label>
                         <input
                             type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-sell/40 focus:border-sell/40 transition text-sm"
+                            className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-sell/40 focus:border-sell/40 transition text-sm"
                             placeholder="••••••••"
                         />
-                        <p className="text-xs text-faint mt-1.5">
+                        <p className="text-[13px] text-faint mt-1.5">
                             Google-konton som saknar lösenord kan lämna detta tomt.
                         </p>
                     </div>
@@ -85,13 +85,13 @@ function DeleteConfirmContent() {
 
                     <button
                         type="submit" disabled={loading}
-                        className="w-full bg-sell hover:bg-sell/90 disabled:opacity-50 disabled:cursor-not-allowed text-bg font-display text-[13px] font-bold uppercase tracking-[0.06em] py-3 rounded-xl transition-colors cursor-pointer"
+                        className="w-full bg-sell hover:bg-sell/90 disabled:opacity-50 disabled:cursor-not-allowed text-bg text-[15px] font-semibold py-3 rounded-xl transition-colors cursor-pointer"
                     >
                         {loading ? "Raderar…" : "Radera mitt konto permanent"}
                     </button>
 
                     <div className="text-center">
-                        <a href="/installningar" className="text-xs text-faint hover:text-muted transition-colors">
+                        <a href="/installningar" className="text-[13px] text-faint hover:text-muted transition-colors">
                             Avbryt — behåll mitt konto
                         </a>
                     </div>

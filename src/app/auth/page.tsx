@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Wordmark from "@/components/Wordmark";
 import Link from "next/link";
 import React, { useState } from "react";
 import { useAuth } from "@/components/Auth";
@@ -9,8 +10,8 @@ function GoogleButton() {
     return (
         <a
             href="/api/auth/google"
-            className="flex w-full items-center justify-center gap-3 rounded-xl border border-white/[0.07] bg-bg2
-            px-4 py-3 text-sm font-medium text-ink hover:bg-bg3 hover:border-white/12 transition-colors"
+            className="flex w-full items-center justify-center gap-3 rounded-xl border border-border bg-bg2
+            px-4 py-3 text-sm font-medium text-ink hover:bg-bg3 hover:border-border-soft transition-colors"
         >
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden>
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -27,9 +28,9 @@ function Divider() {
     return (
         <div className="relative my-5">
             <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-white/[0.07]" />
+                <div className="w-full border-t border-border" />
             </div>
-            <div className="relative flex justify-center text-xs">
+            <div className="relative flex justify-center text-[13px]">
                 <span className="bg-bg px-3 text-faint">eller</span>
             </div>
         </div>
@@ -104,42 +105,21 @@ export default function AuthPage() {
             {/* Left: Branding Panel */}
             <div className="hidden lg:flex flex-col justify-between h-full bg-bg2 border-r border-border p-12 overflow-hidden relative">
 
-                {/* Background decoration */}
-                <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                    {/* Large accent circle — top right */}
-                    <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-accent opacity-[0.06]" />
-                    {/* Small accent circle — bottom left */}
-                    <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-accent opacity-[0.04]" />
-                    {/* Subtle grid lines */}
-                    <svg className="absolute inset-0 h-full w-full opacity-[0.04]" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="1"/>
-                            </pattern>
-                        </defs>
-                        <rect width="100%" height="100%" fill="url(#grid)" />
-                    </svg>
-                </div>
-
                 {/* Logo */}
                 <Link
                     href="/"
-                    className="relative font-display text-2xl font-bold tracking-tight text-ink hover:opacity-80 transition-opacity"
+                    className="relative w-fit rounded-md hover:opacity-80 transition-opacity"
                 >
-                    Aktie<span className="text-accent">Koll</span>
+                    <Wordmark className="text-2xl" />
                 </Link>
 
                 {/* Main content */}
                 <div className="relative space-y-10">
                     <div className="space-y-4">
-                        <p className="font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-                            Bevaka · Notifiera · Reagera
-                        </p>
-                        <h2 className="font-display text-4xl font-bold text-ink leading-tight">
-                            Missa aldrig när<br />en insider köper<br />
-                            <span className="text-accent">ditt bolag</span>
+                        <h2 className="max-w-[16ch] font-display text-4xl font-bold leading-tight tracking-[-0.02em] text-ink">
+                            Missa aldrig när en insider köper i ditt bolag.
                         </h2>
-                        <p className="text-muted text-sm leading-relaxed max-w-sm">
+                        <p className="max-w-sm text-[16px] leading-relaxed text-muted">
                             Skapa ett konto, bevaka de bolag du följer och få en notis
                             direkt när insiders handlar — via e-post eller Discord.
                         </p>
@@ -156,7 +136,7 @@ export default function AuthPage() {
                             </div>
                             <div>
                                 <p className="text-sm font-semibold text-ink">Bevaka valfria bolag</p>
-                                <p className="text-xs text-muted mt-0.5">Lägg till de bolag du vill hålla koll på i din personliga bevakningslista.</p>
+                                <p className="text-[13px] text-muted mt-0.5">Lägg till de bolag du vill hålla koll på i din personliga bevakningslista.</p>
                             </div>
                         </div>
 
@@ -169,7 +149,7 @@ export default function AuthPage() {
                             </div>
                             <div>
                                 <p className="text-sm font-semibold text-ink">E-postnotifikationer</p>
-                                <p className="text-xs text-muted mt-0.5">Få ett mejl direkt när en transaktion rapporteras i ett bevakat bolag.</p>
+                                <p className="text-[13px] text-muted mt-0.5">Få ett mejl direkt när en transaktion rapporteras i ett bevakat bolag.</p>
                             </div>
                         </div>
 
@@ -182,14 +162,14 @@ export default function AuthPage() {
                             </div>
                             <div>
                                 <p className="text-sm font-semibold text-ink">Discord-notifikationer</p>
-                                <p className="text-xs text-muted mt-0.5">Koppla en webhook och få notiser rakt in i din Discord-server.</p>
+                                <p className="text-[13px] text-muted mt-0.5">Koppla en webhook och få notiser rakt in i din Discord-server.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 {/* Bottom */}
-                <p className="relative text-xs text-faint"></p>
+                <p className="relative text-[13px] text-faint"></p>
             </div>
 
             {/* Right: Auth Forms */}
@@ -205,10 +185,10 @@ export default function AuthPage() {
                     </div>
 
                     {/* Tabs */}
-                    <div className="flex gap-1 mb-8 border-b border-white/[0.07]">
+                    <div className="flex gap-1 mb-8 border-b border-border">
                         <button
                             onClick={switchToLogin}
-                            className={`pb-3 px-3 font-display text-[13px] font-semibold uppercase tracking-[0.06em] transition-colors relative cursor-pointer ${
+                            className={`pb-3 px-3 font-display text-[13px] font-semibold transition-colors relative cursor-pointer ${
                                 isLogin ? "text-ink border-b-2 border-accent" : "text-faint hover:text-muted"
                             }`}
                         >
@@ -216,7 +196,7 @@ export default function AuthPage() {
                         </button>
                         <button
                             onClick={switchToRegister}
-                            className={`pb-3 px-3 font-display text-[13px] font-semibold uppercase tracking-[0.06em] transition-colors relative cursor-pointer ${
+                            className={`pb-3 px-3 font-display text-[13px] font-semibold transition-colors relative cursor-pointer ${
                                 !isLogin ? "text-ink border-b-2 border-accent" : "text-faint hover:text-muted"
                             }`}
                         >
@@ -234,22 +214,22 @@ export default function AuthPage() {
 
                             <form onSubmit={onLogin} className="space-y-4">
                                 <div>
-                                    <label className="block font-display text-[12px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">
+                                    <label className="block text-[14px] font-semibold text-muted mb-2">
                                         E-postadress
                                     </label>
                                     <input
                                         type="email" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} required
-                                        className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
+                                        className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
                                         placeholder="du@exempel.com"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block font-display text-[12px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">
+                                    <label className="block text-[14px] font-semibold text-muted mb-2">
                                         Lösenord
                                     </label>
                                     <input
                                         type="password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} required
-                                        className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
+                                        className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
                                         placeholder="••••••••"
                                     />
                                 </div>
@@ -260,13 +240,13 @@ export default function AuthPage() {
 
                                 <button
                                     type="submit" disabled={loginLoading}
-                                    className="w-full mt-2 bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed text-bg font-display text-[13px] font-bold uppercase tracking-[0.06em] py-3 rounded-xl transition-colors cursor-pointer"
+                                    className="w-full mt-2 bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed text-accent-ink text-[15px] font-semibold py-3 rounded-xl transition-colors cursor-pointer"
                                 >
                                     {loginLoading ? "Loggar in…" : "Logga in"}
                                 </button>
 
                                 <div className="text-center pt-1">
-                                    <Link href="/auth/forgot-password" className="text-xs text-faint hover:text-muted transition-colors">
+                                    <Link href="/auth/forgot-password" className="text-[13px] text-faint hover:text-muted transition-colors">
                                         Glömt lösenordet?
                                     </Link>
                                 </div>
@@ -288,8 +268,8 @@ export default function AuthPage() {
                                         Klicka på länken i mejlet för att aktivera ditt konto.
                                     </p>
                                     <div className="rounded-xl border border-border bg-bg2 px-4 py-3 text-left space-y-1.5">
-                                        <p className="text-xs font-semibold text-muted">Fick du inget mejl?</p>
-                                        <ul className="text-xs text-faint space-y-1 list-disc list-inside">
+                                        <p className="text-[13px] font-semibold text-muted">Fick du inget mejl?</p>
+                                        <ul className="text-[13px] text-faint space-y-1 list-disc list-inside">
                                             <li>Kontrollera din skräppost eller skräppostmapp</li>
                                             <li>Se till att <span className="text-muted">noreply@aktiekoll.se</span> inte är blockerad</li>
                                             <li>Länken är giltig i 24 timmar</li>
@@ -312,33 +292,33 @@ export default function AuthPage() {
 
                                     <form onSubmit={onRegister} className="space-y-4">
                                         <div>
-                                            <label className="block font-display text-[12px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">
+                                            <label className="block text-[14px] font-semibold text-muted mb-2">
                                                 E-postadress
                                             </label>
                                             <input
                                                 type="email" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} required
-                                                className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
+                                                className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
                                                 placeholder="du@exempel.com"
                                             />
                                         </div>
                                         <div>
-                                            <label className="block font-display text-[12px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">
+                                            <label className="block text-[14px] font-semibold text-muted mb-2">
                                                 Visningsnamn{" "}
                                                 <span className="normal-case tracking-normal font-normal text-faint">(valfritt)</span>
                                             </label>
                                             <input
                                                 type="text" value={regName} onChange={(e) => setRegName(e.target.value)}
-                                                className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
+                                                className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
                                                 placeholder="Anna Svensson"
                                             />
                                         </div>
                                         <div>
-                                            <label className="block font-display text-[12px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">
+                                            <label className="block text-[14px] font-semibold text-muted mb-2">
                                                 Lösenord
                                             </label>
                                             <input
                                                 type="password" value={regPassword} onChange={(e) => setRegPassword(e.target.value)} required
-                                                className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
+                                                className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
                                                 placeholder="••••••••"
                                             />
                                         </div>
@@ -351,12 +331,12 @@ export default function AuthPage() {
 
                                         <button
                                             type="submit" disabled={regLoading}
-                                            className="w-full mt-2 bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed text-bg font-display text-[13px] font-bold uppercase tracking-[0.06em] py-3 rounded-xl transition-colors cursor-pointer"
+                                            className="w-full mt-2 bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed text-accent-ink text-[15px] font-semibold py-3 rounded-xl transition-colors cursor-pointer"
                                         >
                                             {regLoading ? "Skapar konto…" : "Skapa konto"}
                                         </button>
 
-                                        <p className="text-xs text-faint text-center pt-1">
+                                        <p className="text-[13px] text-faint text-center pt-1">
                                             Genom att skapa ett konto godkänner du våra{" "}
                                             <Link href="/anvandarvillkor" target="_blank" className="text-muted hover:text-ink transition-colors underline underline-offset-2">Användarvillkor</Link>{" "}och{" "}
                                             <Link href="/integritetspolicy" target="_blank" className="text-muted hover:text-ink transition-colors underline underline-offset-2">Integritetspolicy</Link>

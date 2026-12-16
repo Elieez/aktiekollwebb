@@ -26,7 +26,7 @@ export default function ForgotPasswordPage() {
         <main className="flex min-h-screen items-center justify-center bg-bg p-6">
             <div className="max-w-sm w-full space-y-6">
                 <div>
-                    <Link href="/auth" className="text-xs text-faint hover:text-muted transition-colors">
+                    <Link href="/auth" className="text-[13px] text-faint hover:text-muted transition-colors">
                         ← Tillbaka till inloggning
                     </Link>
                     <h1 className="font-display text-2xl font-bold text-ink mt-4 mb-1">Återställ lösenord</h1>
@@ -43,18 +43,18 @@ export default function ForgotPasswordPage() {
                 ) : (
                     <form onSubmit={onSubmit} className="space-y-4">
                         <div>
-                            <label className="block font-display text-[12px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">
+                            <label className="block text-[14px] font-semibold text-muted mb-2">
                                 E-postadress
                             </label>
                             <input
                                 type="email" value={email} onChange={(e) => setEmail(e.target.value)} required
-                                className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
+                                className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
                                 placeholder="du@exempel.com"
                             />
                         </div>
                         <button
                             type="submit" disabled={loading}
-                            className="w-full bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed text-bg font-display text-[13px] font-bold uppercase tracking-[0.06em] py-3 rounded-xl transition-colors cursor-pointer"
+                            className="w-full bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed text-accent-ink text-[15px] font-semibold py-3 rounded-xl transition-colors cursor-pointer"
                         >
                             {loading ? "Skickar…" : "Skicka återställningslänk"}
                         </button>

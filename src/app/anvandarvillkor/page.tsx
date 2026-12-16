@@ -9,7 +9,7 @@ export default function AnvandarvillkorPage() {
         <main className="min-h-screen bg-bg py-12 px-4">
             <div className="mx-auto max-w-2xl space-y-8">
                 <div>
-                    <Link href="/" className="text-xs text-faint hover:text-muted transition-colors">
+                    <Link href="/" className="text-[13px] text-faint hover:text-muted transition-colors">
                         ← Tillbaka
                     </Link>
                     <h1 className="font-display text-3xl font-bold text-ink mt-4">Användarvillkor</h1>

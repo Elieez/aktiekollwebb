@@ -51,7 +51,7 @@ function DeleteAccountModal({
     return (
         // Backdrop
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <div className="w-full max-w-md rounded-2xl border border-white/[0.07] bg-bg2 p-6 shadow-2xl space-y-5">
+            <div className="w-full max-w-md panel p-6 shadow-2xl space-y-5">
 
                 {step === "warn" && (
                     <>
@@ -63,20 +63,20 @@ function DeleteAccountModal({
                             </div>
                             <div>
                                 <h2 className="font-display text-base font-bold text-ink">Radera ditt konto?</h2>
-                                <p className="text-xs text-muted mt-0.5">Detta kan inte ångras.</p>
+                                <p className="text-[13px] text-muted mt-0.5">Detta kan inte ångras.</p>
                             </div>
                         </div>
 
                         <div className="rounded-xl bg-sell-dim/50 border border-sell/20 px-4 py-3 space-y-1.5">
-                            <p className="text-xs font-semibold text-sell uppercase tracking-wider">Följande raderas permanent:</p>
-                            <ul className="text-xs text-sell/80 space-y-1 list-disc list-inside">
+                            <p className="text-[13px] font-semibold text-sell">Följande raderas permanent:</p>
+                            <ul className="text-[13px] text-sell/80 space-y-1 list-disc list-inside">
                                 <li>Ditt konto och inloggningsuppgifter</li>
                                 <li>All personlig data och inställningar</li>
                                 <li>Alla aktiva sessioner</li>
                             </ul>
                         </div>
 
-                        <p className="text-xs text-muted">
+                        <p className="text-[13px] text-muted">
                             I nästa steg behöver du skriva in din e-postadress för att bekräfta.
                             Du får sedan ett mejl med en bekräftelänk.
                         </p>
@@ -84,7 +84,7 @@ function DeleteAccountModal({
                         <div className="flex gap-3">
                             <button
                                 onClick={onClose}
-                                className="flex-1 rounded-xl border border-white/[0.07] bg-bg3 px-4 py-2.5 text-sm font-medium text-muted hover:text-ink transition-colors cursor-pointer"
+                                className="flex-1 rounded-xl border border-border bg-bg3 px-4 py-2.5 text-sm font-medium text-muted hover:text-ink transition-colors cursor-pointer"
                             >
                                 Avbryt
                             </button>
@@ -105,7 +105,7 @@ function DeleteAccountModal({
                         </h2>
                         <p className="text-sm text-muted">
                             Skriv in{" "}
-                            <span className="font-mono text-ink text-xs">{userEmail}</span>{" "}
+                            <span className="font-mono text-ink text-[13px]">{userEmail}</span>{" "}
                             för att bekräfta att du vill radera ditt konto.
                         </p>
 
@@ -113,19 +113,19 @@ function DeleteAccountModal({
                             type="email"
                             value={typedEmail}
                             onChange={(e) => setTypedEmail(e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-sell/40 focus:border-sell/40 transition text-sm"
+                            className="w-full px-4 py-3 rounded-xl border border-border bg-bg text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-sell/40 focus:border-sell/40 transition text-sm"
                             placeholder="Skriv in din e-postadress"
                             autoComplete="off"
                         />
 
                         {error && (
-                            <div className="bg-sell-dim border border-sell/20 text-sell px-3 py-2 rounded-xl text-xs">{error}</div>
+                            <div className="bg-sell-dim border border-sell/20 text-sell px-3 py-2 rounded-xl text-[13px]">{error}</div>
                         )}
 
                         <div className="flex gap-3">
                             <button
                                 onClick={onClose}
-                                className="flex-1 rounded-xl border border-white/[0.07] bg-bg3 px-4 py-2.5 text-sm font-medium text-muted hover:text-ink transition-colors cursor-pointer"
+                                className="flex-1 rounded-xl border border-border bg-bg3 px-4 py-2.5 text-sm font-medium text-muted hover:text-ink transition-colors cursor-pointer"
                             >
                                 Avbryt
                             </button>
@@ -163,7 +163,7 @@ function DeleteAccountModal({
                         </div>
                         <button
                             onClick={onClose}
-                            className="w-full rounded-xl border border-white/[0.07] bg-bg3 px-4 py-2.5 text-sm font-medium text-muted hover:text-ink transition-colors cursor-pointer"
+                            className="w-full rounded-xl border border-border bg-bg3 px-4 py-2.5 text-sm font-medium text-muted hover:text-ink transition-colors cursor-pointer"
                         >
                             Stäng
                         </button>
@@ -241,7 +241,7 @@ export default function SettingsPage() {
     }
 
     return (
-        <main className="min-h-screen bg-bg py-12 px-4">
+        <main className="min-h-screen py-10 px-4">
             <div className="mx-auto max-w-2xl space-y-10">
                 <div>
                     <h1 className="font-display text-2xl font-bold text-ink">Inställningar</h1>
@@ -249,12 +249,12 @@ export default function SettingsPage() {
                 </div>
 
                 {/* Profile section */}
-                <section className="rounded-2xl border border-white/[0.07] bg-bg2 p-6 space-y-4">
-                    <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-muted">Profil</h2>
+                <section className="panel p-6 space-y-4">
+                    <h2 className="text-[16px] font-semibold text-ink">Profil</h2>
                     <div className="flex items-center gap-4">
                         {user.googleAvatar ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={user.googleAvatar} alt="" className="h-12 w-12 rounded-full border border-white/10" />
+                            <img src={user.googleAvatar} alt="" className="h-12 w-12 rounded-full border border-border-soft" />
                         ) : (
                             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-bg4 text-muted font-display text-lg font-bold">
                                 {(user.displayName ?? user.email ?? "?")[0]}
@@ -262,23 +262,23 @@ export default function SettingsPage() {
                         )}
                         <div>
                             <p className="font-medium text-ink">{user.displayName ?? user.googleName ?? user.email}</p>
-                            <p className="text-xs text-muted">{user.email}</p>
+                            <p className="text-[13px] text-muted">{user.email}</p>
                             {user.googleName && (
-                                <p className="text-xs text-faint mt-0.5">Inloggad via Google</p>
+                                <p className="text-[13px] text-faint mt-0.5">Inloggad via Google</p>
                             )}
                         </div>
                     </div>
                 </section>
 
                 {/* Notification preferences */}
-                <section className="rounded-2xl border border-white/[0.07] bg-bg2 p-6 space-y-5">
-                    <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-muted">Notifikationer</h2>
+                <section className="panel p-6 space-y-5">
+                    <h2 className="text-[16px] font-semibold text-ink">Notiser</h2>
 
                     {/* Email toggle */}
-                    <div className="rounded-xl border border-white/[0.07] bg-bg p-4 flex items-center justify-between gap-4">
+                    <div className="rounded-xl border border-border bg-bg p-4 flex items-center justify-between gap-4">
                         <div>
                             <p className="text-sm font-medium text-ink">E-postnotifikationer</p>
-                            <p className="text-xs text-muted mt-0.5">
+                            <p className="text-[13px] text-muted mt-0.5">
                                 Få ett mejl när insiderhandel sker i bevakade bolag (max 3 bolag).
                             </p>
                         </div>
@@ -301,11 +301,11 @@ export default function SettingsPage() {
                     </div>
 
                     {/* Discord section */}
-                    <div className="rounded-xl border border-white/[0.07] bg-bg p-4 space-y-4">
+                    <div className="rounded-xl border border-border bg-bg p-4 space-y-4">
                         <div className="flex items-center justify-between gap-4">
                             <div>
                                 <p className="text-sm font-medium text-ink">Discord-notifikationer</p>
-                                <p className="text-xs text-muted mt-0.5">
+                                <p className="text-[13px] text-muted mt-0.5">
                                     Få notifikationer direkt i Discord via en webhook.
                                 </p>
                             </div>
@@ -329,7 +329,7 @@ export default function SettingsPage() {
 
                         {prefs.discordEnabled && (
                             <div className="space-y-2">
-                                <label className="text-xs font-medium text-muted" htmlFor="discord-webhook">
+                                <label className="text-[13px] font-medium text-muted" htmlFor="discord-webhook">
                                     Webhook-URL
                                 </label>
                                 <input
@@ -338,9 +338,9 @@ export default function SettingsPage() {
                                     value={prefs.discordWebhookUrl ?? ''}
                                     onChange={(e) => setPrefs(p => ({ ...p, discordWebhookUrl: e.target.value || null }))}
                                     placeholder="https://discord.com/api/webhooks/..."
-                                    className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
+                                    className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
                                 />
-                                <p className="text-xs text-faint">
+                                <p className="text-[13px] text-faint">
                                     Skapa en webhook i Discord: Serverinställningar → Integrationer → Webhooks
                                 </p>
                             </div>
@@ -348,7 +348,7 @@ export default function SettingsPage() {
                     </div>
 
                     {prefsError && (
-                        <div className="rounded-xl border border-sell/20 bg-bg px-3 py-2 text-xs text-sell">
+                        <div className="rounded-xl border border-sell/20 bg-bg px-3 py-2 text-[13px] text-sell">
                             {prefsError}
                         </div>
                     )}
@@ -357,36 +357,36 @@ export default function SettingsPage() {
                         <button
                             onClick={handleSavePrefs}
                             disabled={prefsSaving}
-                            className="rounded-xl bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed px-5 py-2.5 text-sm font-bold text-bg transition-colors cursor-pointer"
+                            className="rounded-xl bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed px-5 py-2.5 text-sm font-bold text-accent-ink transition-colors cursor-pointer"
                         >
                             {prefsSaving ? 'Sparar…' : 'Spara inställningar'}
                         </button>
                         {prefsSaved && (
-                            <span className="text-xs text-accent">Sparat!</span>
+                            <span className="text-[13px] text-accent">Sparat!</span>
                         )}
                     </div>
                 </section>
 
                 {/* Danger Zone */}
-                <section className="rounded-2xl border-2 border-sell/30 bg-sell-dim/20 p-6 space-y-4">
+                <section className="rounded-xl border border-sell/30 bg-sell-dim/40 p-6 space-y-4">
                     <div className="flex items-center gap-2">
                         <svg className="h-4 w-4 text-sell" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
                         </svg>
-                        <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-sell">Farozon</h2>
+                        <h2 className="text-[16px] font-semibold text-sell">Farozon</h2>
                     </div>
 
                     <div className="rounded-xl border border-sell/20 bg-bg p-4 flex items-center justify-between gap-4">
                         <div>
                             <p className="text-sm font-medium text-ink">Radera konto</p>
-                            <p className="text-xs text-muted mt-0.5">
+                            <p className="text-[13px] text-muted mt-0.5">
                                 Radera ditt konto och all tillhörande data permanent (GDPR).
                                 Det här går inte att ångra.
                             </p>
                         </div>
                         <button
                             onClick={() => setShowDeleteModal(true)}
-                            className="shrink-0 rounded-xl border border-sell/30 bg-sell-dim px-4 py-2 text-xs font-bold uppercase tracking-wider text-sell hover:bg-sell/20 transition-colors cursor-pointer"
+                            className="shrink-0 rounded-xl border border-sell/30 bg-sell-dim px-4 py-2 text-[13px] font-bold text-sell hover:bg-sell/20 transition-colors cursor-pointer"
                         >
                             Radera konto
                         </button>

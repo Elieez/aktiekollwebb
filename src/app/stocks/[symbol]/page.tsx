@@ -3,7 +3,8 @@ import YahooFinance from "yahoo-finance2";
 import StockChart from "@/components/StockChart";
 import TradesList from "@/components/TradesList";
 import PieChart from "@/components/PieChart";
-import Section from "@/components/Section";
+import PanelHeader from "@/components/PanelHeader";
+import Link from "next/link";
 import FollowButton from "@/components/FollowButton";
 import { cleanCompanyName } from "@/lib/utils";
 import { notFound } from "next/navigation";
@@ -93,87 +94,97 @@ export default async function StockPage({ params }: PageProps) {
     const isNegative = typeof priceChange === 'number' && priceChange < 0;
 
 
+    const legend = [
+      { label: "Köp", cls: "bg-buy" },
+      { label: "Sälj", cls: "bg-sell" },
+      { label: "Teckning", cls: "bg-info" },
+      { label: "Tilldelning", cls: "bg-accent" },
+    ];
+
     return (
       <Page>
-        <div className="max-w-5xl mx-auto px-4 py-6 space-y-6 sm:px-8 sm:py-8">
+        <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-8 sm:py-8">
+          <nav aria-label="Brödsmulor" className="text-[14px] text-muted">
+            <Link href="/" className="hover:text-ink hover:underline hover:underline-offset-4">
+              Insideraffärer
+            </Link>
+            <span aria-hidden className="mx-2 text-faint">/</span>
+            <span className="text-ink">{companyName}</span>
+          </nav>
+
           {/* Stock header */}
-          <Section className="bg-bg2 border border-border rounded-xl">
-            <div className="px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              {/* Left: name + ticker */}
-              <div>
-                <h1 className="font-display text-2xl font-bold text-ink tracking-tight">
-                  {companyName}
-                </h1>
-                <p className="font-mono text-[14px] text-[#666] mt-0.5">
-                  {cleanSymbol} · Stockholmsbörsen
-                </p>
-              </div>
-
-              {/* Right: price + change */}
-              <div className="flex items-start gap-3">
-                <div className="text-right">
-                  <p className="font-display text-3xl font-semibold text-ink leading-none">
-                    {quote.regularMarketPrice?.toLocaleString('sv-SE')}
-                    <span className="font-mono text-base font-normal text-[#666] ml-1">
-                      {quote.currency}
-                    </span>
-                  </p>
-                  {typeof priceChange === 'number' && (
-                    <p className={`font-mono text-[14px] mt-1 ${
-                      isPositive ? 'text-buy'
-                      : isNegative ? 'text-sell'
-                      : 'text-muted'
-                    }`}
-                    >
-                      {isPositive ? '▲' : isNegative ? '▼' : ''}
-                      {' '}{priceChange.toFixed(2)}%
-                    </p>
-                  )}
-                </div>
-                <FollowButton companyId={companyDbId} companyName={companyName} />
-              </div>
+          <section className="panel flex flex-col gap-5 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="min-w-0">
+              <h1 className="font-display text-[clamp(26px,3vw,34px)] font-bold leading-tight tracking-[-0.02em] text-ink">
+                {companyName}
+              </h1>
+              <p className="mt-1 flex items-center gap-2 text-[14px] text-muted">
+                <span className="rounded-md bg-bg3 px-1.5 py-0.5 text-[13px] font-medium text-ink">{cleanSymbol}</span>
+                Stockholmsbörsen
+              </p>
             </div>
-            </Section>
 
-            {/* Chart + Pie */}
-            <Section className="bg-bg2 border border-border rounded-xl overflow-hidden">
-              {chartData.length > 0 ? (
-                <div className="flex flex-col md:flex-row md:items-stretch gap-0">
-
-                  {/* Chart */}
-                  <div className={`${hasTransactions ? 'md:flex-1' : 'w-full'} h-72 sm:h-96 md:h-120 p-4
-                                  border-b md:border-b-0 md:border-r border-border`}>
-                    <StockChart data={chartData} trades={trades} />
-                  </div>
-
-                  {/* Pie */}
-                  {hasTransactions && (
-                    <div className="md:w-52 shrink-0 flex items-center justify-center py-6 md:py-0 border-border">
-                      <PieChart data={companyTradeCounts} />
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <div className="h-80 flex flex-col items-center justify-center gap-2 text-center">
-                  <p className="font-display text-[13px] font-medium text-muted">
-                    Graf ej tillgänglig
+            <div className="flex items-center gap-4">
+              <div className="text-left sm:text-right">
+                <p className="font-mono text-[30px] font-bold leading-none text-ink">
+                  {quote.regularMarketPrice?.toLocaleString('sv-SE')}
+                  <span className="ml-1.5 text-[15px] font-medium text-muted">{quote.currency}</span>
+                </p>
+                {typeof priceChange === 'number' && (
+                  <p className={`mt-1.5 font-mono text-[14px] font-medium ${
+                    isPositive ? 'text-buy' : isNegative ? 'text-sell' : 'text-muted'
+                  }`}>
+                    {isPositive ? '▲ +' : isNegative ? '▼ ' : ''}
+                    {priceChange.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} % idag
                   </p>
-                  <p className="text-[12px] text-faint">
-                    Historisk data hittades inte
-                  </p>
-                </div>
+                )}
+              </div>
+              <FollowButton companyId={companyDbId} companyName={companyName} />
+            </div>
+          </section>
+
+          {/* Chart + buy/sell split */}
+          <section className="panel overflow-hidden" aria-labelledby="kurs">
+            <PanelHeader id="kurs" title="Kurs senaste året" note="Prickarna visar dagar med insideraffärer">
+              {hasTransactions && (
+                <ul className="hidden shrink-0 flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-muted sm:flex">
+                  {legend.map((l) => (
+                    <li key={l.label} className="flex items-center gap-1.5">
+                      <span className={`h-2 w-2 rounded-full ${l.cls}`} aria-hidden />
+                      {l.label}
+                    </li>
+                  ))}
+                </ul>
               )}
-            </Section>
-            <ShortInterestSection data={shorts} />
-            <Section className="bg-bg2 border border-border rounded-xl overflow-hidden">
-              <TradesList
-              trades={trades} 
-              enablePagination 
-              symbol={cleanSymbol} 
-              variant="stock"
-              title={`Transaktioner - ${companyName}`} 
-              />
-          </Section>
+            </PanelHeader>
+            {chartData.length > 0 ? (
+              <div className="flex flex-col md:flex-row md:items-stretch">
+                <div className={`${hasTransactions ? 'md:flex-1' : 'w-full'} h-72 border-b border-border p-4 sm:h-96 md:h-112 md:border-b-0 ${hasTransactions ? 'md:border-r' : ''}`}>
+                  <StockChart data={chartData} trades={trades} />
+                </div>
+                {hasTransactions && (
+                  <div className="flex shrink-0 items-center justify-center py-6 md:w-60 md:py-0">
+                    <PieChart data={companyTradeCounts} />
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="flex h-72 flex-col items-center justify-center gap-1 px-6 text-center">
+                <p className="text-[15px] font-medium text-ink">Ingen kursgraf för {cleanSymbol}</p>
+                <p className="text-[14px] text-muted">Kurshistoriken gick inte att hämta. Affärerna nedan gäller fortfarande.</p>
+              </div>
+            )}
+          </section>
+
+          <TradesList
+            trades={trades}
+            enablePagination
+            symbol={cleanSymbol}
+            variant="stock"
+            title={`Insideraffärer i ${companyName}`}
+          />
+
+          <ShortInterestSection data={shorts} />
         </div>
       </Page>
     );
