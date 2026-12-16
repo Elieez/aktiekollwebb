@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { Bell, BellRing } from "lucide-react";
-import Link from "next/link";
 import { useAuth } from "@/components/Auth";
 import { followCompany, unfollowCompany, getFollowStatus } from "@/lib/api/follows";
 

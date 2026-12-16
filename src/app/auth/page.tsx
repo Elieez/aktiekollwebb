@@ -7,6 +7,8 @@ import { useAuth } from "@/components/Auth";
 
 function GoogleButton() {
     return (
+        // Full page navigation to the OAuth endpoint, not a Next.js page.
+        // eslint-disable-next-line @next/next/no-html-link-for-pages
         <a
             href="/api/auth/google"
             className="flex w-full items-center justify-center gap-3 rounded-xl border border-white/[0.07] bg-bg2
