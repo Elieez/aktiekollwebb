@@ -37,17 +37,31 @@ export function stockholmDay(d: Date | string): string {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: STOCKHOLM }).format(new Date(d));
 }
 
-/** "Idag 14:05", "Igår 09:12" or "12 dec 16:40", in Stockholm time. */
-export function formatTradeTime(iso: string): string {
-  const d = new Date(iso);
+// Finansinspektionen publishes Swedish local time. The API passes it on unchanged but marks
+// it as UTC ("2026-12-17T12:06:42Z" means 12:06 in Sweden), so it must never be converted.
+
+/** Calendar day a trade was published, as "YYYY-MM-DD". */
+export function tradeDay(publishingDate: string): string {
+  return publishingDate.slice(0, 10);
+}
+
+/** Time of day a trade was published, as "HH:MM". */
+export function tradeClock(publishingDate: string): string {
+  return publishingDate.slice(11, 16);
+}
+
+/** "Idag 14:05", "Igår 09:12" or "12 dec 16:40", in Swedish time. */
+export function formatTradeTime(publishingDate: string): string {
+  const d = new Date(publishingDate);
   if (Number.isNaN(d.getTime())) return "";
-  const time = new Intl.DateTimeFormat("sv-SE", { timeZone: STOCKHOLM, hour: "2-digit", minute: "2-digit" }).format(d);
+  const time = tradeClock(publishingDate);
+  const day = tradeDay(publishingDate);
   const today = stockholmDay(new Date());
-  const yesterday = stockholmDay(new Date(Date.now() - 86_400_000));
-  const day = stockholmDay(d);
   if (day === today) return `Idag ${time}`;
-  if (day === yesterday) return `Igår ${time}`;
-  const date = new Intl.DateTimeFormat("sv-SE", { timeZone: STOCKHOLM, day: "numeric", month: "short" })
+  const yesterday = new Date(`${today}T00:00:00Z`);
+  yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+  if (day === yesterday.toISOString().slice(0, 10)) return `Igår ${time}`;
+  const date = new Intl.DateTimeFormat("sv-SE", { timeZone: "UTC", day: "numeric", month: "short" })
     .format(d)
     .replace(/\.$/, "");
   return `${date} ${time}`;
