@@ -1,90 +1,154 @@
 @import "tailwindcss";
 
-/* ── Design tokens (dark mode defaults) ─────────────────────── */
+/*
+  AktieKoll design tokens.
+  Direction: the financial press, on a screen. Neutral graphite surfaces,
+  colour reserved for meaning (green = köp, red = sälj), one cool steel blue
+  for links, focus and the active page. Small radii, hairline borders,
+  a serif for page titles and a plain grotesk for data.
+*/
+
+/* ── Dark mode (default) ─────────────────────────────────────── */
 @theme {
-  --color-bg:          #0b0d0f;
-  --color-bg2:         #111316;
-  --color-bg3:         #181b1f;
-  --color-bg4:         #1f2228;
+  --color-bg:          #0d1015;
+  --color-bg2:         #13171d;
+  --color-bg3:         #1a1f26;
+  --color-bg4:         #242a33;
 
-  --color-ink:         #f0ede8;
-  --color-muted:       #8a8a8a;
-  --color-faint:       #555555;
+  --color-ink:         #e7e9ec;
+  --color-muted:       #9aa1ab;
+  --color-faint:       #6c737e;
 
-  --color-accent:      #c8f04d;
-  --color-accent-dim:  rgba(200, 240, 77, 0.12);
+  --color-accent:      #86a9e6;
+  --color-accent-ink:  #0d1015;
+  --color-accent-dim:  rgba(134, 169, 230, 0.12);
 
-  --color-buy:         #4deba8;
-  --color-buy-dim:     rgba(77, 235, 168, 0.10);
-  --color-sell:        #f06b4d;
-  --color-sell-dim:    rgba(240, 107, 77, 0.10);
+  --color-buy:         #4dba89;
+  --color-buy-dim:     rgba(77, 186, 137, 0.12);
+  --color-sell:        #e66b5b;
+  --color-sell-dim:    rgba(230, 107, 91, 0.12);
+  --color-info:        #a898ec;
+  --color-info-dim:    rgba(168, 152, 236, 0.12);
 
-  --color-gold:        #f0c94d;
-  --color-silver:      #9ba3b0;
-  --color-bronze:      #a07050;
+  --color-gold:        #c9a96e;
+  --color-silver:      #9aa1ab;
+  --color-bronze:      #b08566;
 
-  --color-border:      rgba(255, 255, 255, 0.07);
-  --color-border-soft: rgba(255, 255, 255, 0.12);
+  --color-border:      rgba(205, 213, 226, 0.09);
+  --color-border-soft: rgba(205, 213, 226, 0.16);
 
-  --font-display:      var(--font-syne);
-  --font-mono:         var(--font-dm-mono);
-  --font-body:         var(--font-dm-sans);
+  --font-display:      var(--font-newsreader), Georgia, serif;
+  --font-mono:         var(--font-plex);
+  --font-body:         var(--font-plex);
+
+  /* Tighter corners everywhere: data tools, not toys. */
+  --radius-sm:  2px;
+  --radius:     3px;
+  --radius-md:  4px;
+  --radius-lg:  5px;
+  --radius-xl:  6px;
+  --radius-2xl: 8px;
 }
 
 /* ── Light mode ──────────────────────────────────────────────── */
 .light {
   color-scheme: light;
 
-  --color-bg:          #f8f9fa;
+  --color-bg:          #f3f4f6;
   --color-bg2:         #ffffff;
-  --color-bg3:         #f1f3f5;
-  --color-bg4:         #e9ecef;
+  --color-bg3:         #eef0f3;
+  --color-bg4:         #e2e5ea;
 
-  --color-ink:         #1a1816;
-  --color-muted:       #6b6560;
-  --color-faint:       #a09890;
+  --color-ink:         #15181d;
+  --color-muted:       #555c67;
+  --color-faint:       #858c97;
 
-  --color-accent:      #16a34a;
-  --color-accent-dim:  rgba(22, 163, 74, 0.12);
+  --color-accent:      #2455b5;
+  --color-accent-ink:  #ffffff;
+  --color-accent-dim:  rgba(36, 85, 181, 0.09);
 
-  --color-buy:         #16a34a;
-  --color-buy-dim:     rgba(22, 163, 74, 0.12);
-  --color-sell:        #c43918;
-  --color-sell-dim:    rgba(196, 57, 24, 0.10);
+  --color-buy:         #0f7a4f;
+  --color-buy-dim:     rgba(15, 122, 79, 0.10);
+  --color-sell:        #b63b28;
+  --color-sell-dim:    rgba(182, 59, 40, 0.09);
+  --color-info:        #5a44b0;
+  --color-info-dim:    rgba(90, 68, 176, 0.09);
 
-  --color-gold:        #9a6b00;
-  --color-silver:      #636c75;
-  --color-bronze:      #7a4f2a;
+  --color-gold:        #8a6a2e;
+  --color-silver:      #555c67;
+  --color-bronze:      #7d5638;
 
-  --color-border:      rgba(0, 0, 0, 0.08);
-  --color-border-soft: rgba(0, 0, 0, 0.14);
+  --color-border:      rgba(21, 24, 29, 0.09);
+  --color-border-soft: rgba(21, 24, 29, 0.16);
 }
 
 /* ── Light mode: flip hardcoded white utilities ──────────────── */
 .light {
-  & .border-white\/\[0\.07\]        { border-color: rgba(0, 0, 0, 0.08); }
-  & .border-white\/10               { border-color: rgba(0, 0, 0, 0.10); }
-  & .hover\:border-white\/12:hover  { border-color: rgba(0, 0, 0, 0.14); }
-  & .hover\:border-white\/20:hover  { border-color: rgba(0, 0, 0, 0.22); }
-  & .bg-white\/6                    { background-color: rgba(0, 0, 0, 0.05); }
-  & .bg-bg\/60                      { background-color: rgba(248, 249, 250, 0.88); }
+  & .border-white\/\[0\.07\]        { border-color: var(--color-border); }
+  & .border-white\/10               { border-color: var(--color-border-soft); }
+  & .hover\:border-white\/12:hover  { border-color: var(--color-border-soft); }
+  & .hover\:border-white\/20:hover  { border-color: rgba(17, 26, 40, 0.24); }
+  & .bg-white\/6                    { background-color: rgba(17, 26, 40, 0.05); }
 }
 
-/* ── Light mode: card elevation ──────────────────────────────── */
+/* ── Surfaces ────────────────────────────────────────────────── */
+/* One panel style for every data block: a flat surface with a hairline
+   border. Light mode adds a faint lift so white panels separate from the
+   grey page. */
+.panel {
+  background-color: var(--color-bg2);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+.light .panel,
 .light .card-shadow {
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+  box-shadow: 0 1px 2px rgba(21, 24, 29, 0.04);
 }
-.light .card-shadow:hover {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+/* Primary actions are ink on paper, so colour stays reserved for data. */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 4px;
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+  font-size: 14px;
+  font-weight: 500;
+  transition: opacity 0.15s;
 }
+.btn-primary:hover { opacity: 0.88; }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-soft);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+.btn-secondary:hover { background-color: var(--color-bg3); }
 
 /* ── Font utilities ──────────────────────────────────────────── */
 @utility font-display {
   font-family: var(--font-display);
 }
 
+/* Figures: the text family with aligned (tabular) digits. */
 @utility font-mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── Base ────────────────────────────────────────────────────── */
@@ -94,6 +158,7 @@ a {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
 }
 
 body {
@@ -101,7 +166,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.55;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -111,73 +176,71 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
 /* ── Scrollbar ───────────────────────────────────────────────── */
 .dark-scrollbar::-webkit-scrollbar { width: 8px; }
 .dark-scrollbar::-webkit-scrollbar-track { background: transparent; }
 .dark-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(148, 170, 205, 0.14);
   border-radius: 8px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 .dark-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(148, 170, 205, 0.26);
 }
 .dark-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  scrollbar-color: rgba(148, 170, 205, 0.2) transparent;
 }
-
 .light .dark-scrollbar::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.12);
+  background-color: rgba(17, 26, 40, 0.14);
 }
 .light .dark-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 0, 0, 0.22);
+  background-color: rgba(17, 26, 40, 0.24);
 }
 .light .dark-scrollbar {
-  scrollbar-color: rgba(0, 0, 0, 0.14) transparent;
+  scrollbar-color: rgba(17, 26, 40, 0.16) transparent;
 }
 
-/* ── Ticker animation ────────────────────────────────────────── */
-@keyframes ticker {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+/* Hide the scrollbar on horizontally scrolling tab rows */
+.no-scrollbar { scrollbar-width: none; }
+
+/* Page titles in the serif, set tight like a headline */
+.headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  text-wrap: balance;
 }
-.ticker-animate {
-  animation: ticker 30s linear infinite;
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ── The one orchestrated moment: today's balance bar fills in ── */
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
 }
-.ticker-track {
-  animation: ticker 55s linear infinite;
-}
-.ticker:hover .ticker-track {
-  animation-play-state: paused;
+.balance-fill {
+  transform-origin: left center;
+  animation: grow-x 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
 
-/* ── Pulse dot ───────────────────────────────────────────────── */
-@keyframes live-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.4; transform: scale(1.5); }
-}
-
-/* ── Entrance animations ─────────────────────────────────────── */
+/* Used when the person switches between forms (log in / create account) */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-.fade-up       { animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.fade-up-delay { animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
-.fade-in       { animation: fadeIn 0.3s ease both; }
+.fade-up { animation: fadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
-/* ── Responsive ──────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .header {
-    grid-template-columns: 1fr;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .balance-fill { animation: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

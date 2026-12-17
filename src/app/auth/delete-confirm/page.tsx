@@ -56,7 +56,7 @@ function DeleteConfirmContent() {
                         <svg className="h-5 w-5 text-sell shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
                         </svg>
-                        <h1 className="font-display text-base font-bold text-sell">Sista steget – permanent borttagning</h1>
+                        <h1 className="text-[15px] font-semibold text-sell">Sista steget – permanent borttagning</h1>
                     </div>
                     <p className="text-sm text-sell/80">
                         Ditt konto och all data raderas permanent och kan <strong>inte återställas</strong>.
@@ -66,15 +66,15 @@ function DeleteConfirmContent() {
 
                 <form onSubmit={onSubmit} className="space-y-4">
                     <div>
-                        <label className="block font-display text-[12px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">
+                        <label className="block text-[14px] font-semibold text-muted mb-2">
                             Lösenord (om du har ett)
                         </label>
                         <input
                             type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-                            className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-sell/40 focus:border-sell/40 transition text-sm"
+                            className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-sell/40 focus:border-sell/40 transition text-sm"
                             placeholder="••••••••"
                         />
-                        <p className="text-xs text-faint mt-1.5">
+                        <p className="text-[13px] text-faint mt-1.5">
                             Google-konton som saknar lösenord kan lämna detta tomt.
                         </p>
                     </div>
@@ -85,13 +85,13 @@ function DeleteConfirmContent() {
 
                     <button
                         type="submit" disabled={loading}
-                        className="w-full bg-sell hover:bg-sell/90 disabled:opacity-50 disabled:cursor-not-allowed text-bg font-display text-[13px] font-bold uppercase tracking-[0.06em] py-3 rounded-xl transition-colors cursor-pointer"
+                        className="w-full bg-sell hover:bg-sell/90 disabled:opacity-50 disabled:cursor-not-allowed text-bg text-[15px] font-semibold py-3 rounded-xl transition-colors cursor-pointer"
                     >
                         {loading ? "Raderar…" : "Radera mitt konto permanent"}
                     </button>
 
                     <div className="text-center">
-                        <a href="/installningar" className="text-xs text-faint hover:text-muted transition-colors">
+                        <a href="/installningar" className="text-[13px] text-faint hover:text-muted transition-colors">
                             Avbryt — behåll mitt konto
                         </a>
                     </div>

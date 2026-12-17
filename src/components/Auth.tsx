@@ -2,9 +2,8 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Settings, LogOut, User as UserIcon, Bell, Sun, Moon } from 'lucide-react'
+import { Settings, LogOut, User as UserIcon, Bell } from 'lucide-react'
 import { loginApi, registerApi, refreshApi, logoutApi, resendVerificationApi } from '../lib/api/auth';
-import { useTheme } from '@/components/ThemeProvider';
 
 type User = {
     id?: string;
@@ -162,7 +161,7 @@ export function EmailVerificationBanner() {
 
     return (
         <div className="w-full bg-gold/10 border-b border-gold/20 px-4 py-2.5 flex items-center justify-between gap-4">
-            <p className="text-xs text-gold">
+            <p className="text-[13px] text-gold">
                 {sent
                     ? 'Verifieringsmejl skickat! Kontrollera din inkorg.'
                     : 'Vänligen verifiera din e-postadress.'}
@@ -172,7 +171,7 @@ export function EmailVerificationBanner() {
                     <button
                         onClick={handleResend}
                         disabled={sending}
-                        className="text-xs font-semibold text-gold underline underline-offset-2 hover:text-gold/80 disabled:opacity-50 cursor-pointer"
+                        className="text-[13px] font-semibold text-gold underline underline-offset-2 hover:text-gold/80 disabled:opacity-50 cursor-pointer"
                     >
                         {sending ? 'Skickar…' : 'Skicka igen'}
                     </button>
@@ -195,7 +194,6 @@ export function EmailVerificationBanner() {
 
 export function AuthStatus() {
     const { user, loading, logout } = useAuth();
-    const { theme, toggle } = useTheme();
     const [open, setOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -206,20 +204,26 @@ export function AuthStatus() {
                 setOpen(false);
             }
         }
+        function handleEscape(e: KeyboardEvent) {
+            if (e.key === 'Escape') setOpen(false);
+        }
         document.addEventListener('mousedown', handleOutsideClick);
-        return () => document.removeEventListener('mousedown', handleOutsideClick);
+        document.addEventListener('keydown', handleEscape);
+        return () => {
+            document.removeEventListener('mousedown', handleOutsideClick);
+            document.removeEventListener('keydown', handleEscape);
+        };
     }, [open]);
 
     if (loading) return (
-        <div className="h-8 w-8 rounded-full bg-white/6 animate-pulse" />
+        <div className="h-9 w-9 rounded-full bg-bg3 animate-pulse" />
     );
 
     if (!user) {
         return (
             <Link
                 href="/auth"
-                className="rounded-lg border border-white/[0.07] bg-bg2 px-3 py-1.5 font-display text-[12px] font-semibold uppercase tracking-[0.06em] text-muted
-                hover:bg-bg3 hover:text-ink hover:border-white/12 transition-colors"
+                className="inline-flex h-9 items-center rounded-lg bg-ink px-3.5 text-[14px] font-medium text-bg transition-opacity hover:opacity-90"
             >
                 Logga in
             </Link>
@@ -241,7 +245,7 @@ export function AuthStatus() {
                 onClick={() => setOpen(o => !o)}
                 aria-label="Kontomeny"
                 aria-expanded={open}
-                className="flex h-8 w-8 items-center justify-center rounded-full overflow-hidden border border-white/10 cursor-pointer hover:border-white/20 transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-full overflow-hidden border border-border-soft cursor-pointer hover:border-accent/60 transition-colors"
             >
                 {user.googleAvatar ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -252,56 +256,33 @@ export function AuthStatus() {
                     />
                 ) : (
                     <span className="flex h-full w-full items-center justify-center bg-bg4 text-ink">
-                        <UserIcon className="h-5 w-5" />
+                        <UserIcon className="h-[18px] w-[18px]" />
                     </span>
                 )}
             </button>
             {open && (
-                <div className="absolute right-0 top-full mt-2 z-50 w-52 overflow-hidden rounded-xl border border-white/[0.07] bg-bg2 shadow-xl">
-                    {/* User info */}
-                    <div className="border-b border-white/[0.07] px-3 py-2.5">
-                        <p className="truncate text-xs font-medium text-ink">{displayName || user.email}</p>
+                <div className="absolute right-0 top-full mt-2 z-50 w-60 overflow-hidden rounded-xl border border-border-soft bg-bg2 py-1 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
+                    <div className="border-b border-border px-3 py-2.5">
+                        <p className="truncate text-[14px] font-medium text-ink">{displayName || user.email}</p>
                         {user.email && displayName && displayName !== user.email && (
-                            <p className="truncate text-xs text-faint">{user.email}</p>
+                            <p className="truncate text-[13px] text-faint">{user.email}</p>
                         )}
                     </div>
 
-                    {/* Theme toggle — mobile only */}
-                    <button
-                        onClick={toggle}
-                        className="sm:hidden flex w-full items-center gap-2.5 px-3 py-2.5 text-sm text-muted hover:text-ink hover:bg-bg3 transition-colors cursor-pointer"
-                    >
-                        {theme === "dark" ? <Sun className="h-4 w-4 shrink-0" /> : <Moon className="h-4 w-4 shrink-0" />}
-                        {theme === "dark" ? "Ljust läge" : "Mörkt läge"}
-                    </button>
-
-                    {/* Settings link */}
-                    <Link
-                        href="/installningar"
-                        onClick={() => setOpen(false)}
-                        className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-muted hover:text-ink hover:bg-bg3 transition-colors"
-                    >
+                    <Link href="/bevakningslista" onClick={() => setOpen(false)} className="flex items-center gap-2.5 px-3 py-2.5 text-[14px] text-muted hover:text-ink hover:bg-bg3 transition-colors">
+                        <Bell className="h-4 w-4 shrink-0" />
+                        Bevakningslista
+                    </Link>
+                    <Link href="/installningar" onClick={() => setOpen(false)} className="flex items-center gap-2.5 px-3 py-2.5 text-[14px] text-muted hover:text-ink hover:bg-bg3 transition-colors">
                         <Settings className="h-4 w-4 shrink-0" />
                         Inställningar
                     </Link>
 
-                    {/* Watchlist link */}
-                    <Link
-                        href="/bevakningslista"
-                        onClick={() => setOpen(false)}
-                        className="flex items-center gap-2.5 px-3 py-2.5 text-sm text-muted hover:text-ink hover:bg-bg3 transition-colors"
-                    >
-                        <Bell className="h-4 w-4 shrink-0" />
-                        Bevakningslista
-                    </Link>
+                    <div className="my-1 border-t border-border" />
 
-                    {/* Separator */}
-                    <div className="my-0.5 border-t border-white/[0.07]" />
-
-                    {/* Logout */}
                     <button
                         onClick={handleLogout}
-                        className="flex w-full items-center gap-2.5 px-3 py-2.5 text-sm text-muted hover:text-sell hover:bg-bg3 transition-colors cursor-pointer"
+                        className="flex w-full items-center gap-2.5 px-3 py-2.5 text-[14px] text-muted hover:text-sell hover:bg-bg3 transition-colors cursor-pointer"
                     >
                         <LogOut className="h-4 w-4 shrink-0" />
                         Logga ut

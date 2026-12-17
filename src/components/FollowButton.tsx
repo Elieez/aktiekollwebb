@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Bell, BellRing } from "lucide-react";
+import Link from "next/link";
 import { useAuth } from "@/components/Auth";
 import { followCompany, unfollowCompany, getFollowStatus } from "@/lib/api/follows";
 
@@ -37,8 +38,18 @@ export default function FollowButton({ companyId, companyName }: FollowButtonPro
         return () => { cancelled = true; };
     }, [user, companyId, fetchWithAuth]);
 
-    // Not logged in — render nothing
-    if (!user) return null;
+    // Not logged in: point to the account page instead of hiding the feature.
+    if (!user) {
+        return (
+            <Link
+                href="/auth"
+                className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-border-soft px-3.5 text-[14px] font-medium text-ink transition-colors hover:bg-bg3"
+            >
+                <Bell className="h-4 w-4" aria-hidden />
+                Logga in för att bevaka
+            </Link>
+        );
+    }
 
     // Still loading initial state
     if (isFollowing === null) {
@@ -46,9 +57,10 @@ export default function FollowButton({ companyId, companyName }: FollowButtonPro
             <button
                 disabled
                 aria-label="Laddar bevakningsstatus"
-                className="rounded-xl border border-white/[0.07] bg-bg3 p-2 opacity-50 cursor-wait"
+                className="inline-flex h-10 items-center gap-2 rounded-lg border border-border-soft px-3.5 text-[14px] font-medium text-muted opacity-60 cursor-wait"
             >
-                <Bell className="h-5 w-5 text-muted" />
+                <Bell className="h-4 w-4" aria-hidden />
+                Bevaka
             </button>
         );
     }
@@ -107,26 +119,32 @@ export default function FollowButton({ companyId, companyName }: FollowButtonPro
                         : `Bevaka ${companyName}`}
                 title={isFollowing ? "Sluta bevaka" : atLimit ? `Max ${MAX_FOLLOWS} bevakningar` : "Bevaka"}
                 className={[
-                    "rounded-xl border p-2 transition-all duration-150",
+                    "inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border px-3.5 text-[14px] font-medium transition-colors",
                     loading ? "opacity-60 cursor-wait" : "cursor-pointer",
                     isFollowing
-                        ? "border-accent/40 bg-accent/10 text-accent hover:bg-accent/20"
+                        ? "border-accent/40 bg-accent-dim text-accent hover:bg-accent/20"
                         : atLimit
-                            ? "border-white/[0.07] bg-bg3 text-faint cursor-not-allowed"
-                            : "border-white/[0.07] bg-bg3 text-muted hover:text-ink hover:bg-bg4"
+                            ? "border-border bg-bg3 text-faint cursor-not-allowed"
+                            : "border-transparent bg-ink text-bg hover:opacity-90"
                 ].join(" ")}
             >
                 {isFollowing
-                    ? <BellRing className="h-5 w-5" />
-                    : <Bell className="h-5 w-5" />
+                    ? <BellRing className="h-4 w-4" aria-hidden />
+                    : <Bell className="h-4 w-4" aria-hidden />
                 }
+                {isFollowing ? "Bevakar" : "Bevaka"}
             </button>
 
             {error && (
-                <div className="absolute right-0 top-full mt-2 z-10 w-60 rounded-xl border border-sell/20 bg-bg2 px-3 py-2.5 text-xs text-sell shadow-lg">
+                <div role="alert" className="absolute right-0 top-full mt-2 z-10 w-64 rounded-xl border border-sell/30 bg-bg2 px-3 py-2.5 text-[13px] text-sell shadow-lg">
                     {error === '__unverified__' ? (
                         <>
-                            Du behöver verifiera din e-postadress innan du kan bevaka bolag.{" "}
+                            Verifiera din e-postadress för att kunna bevaka bolag. Länken finns i mejlet vi skickade.
+                        </>
+                    ) : atLimit ? (
+                        <>
+                            {error}{" "}
+                            <Link href="/bevakningslista" className="underline underline-offset-2">Hantera bevakningar</Link>
                         </>
                     ) : error}
                 </div>

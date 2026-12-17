@@ -47,9 +47,9 @@ function VerifyEmailContent() {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                             </svg>
                         </div>
-                        <h1 className="font-display text-xl font-bold text-ink">E-post verifierad</h1>
+                        <h1 className="headline text-[24px] text-ink">E-post verifierad</h1>
                         <p className="text-muted text-sm">{message}</p>
-                        <Link href="/auth" className="inline-block mt-2 bg-accent hover:bg-accent/90 text-bg font-display text-[13px] font-bold uppercase tracking-[0.06em] px-6 py-2.5 rounded-xl transition-colors">
+                        <Link href="/auth" className="inline-block mt-2 bg-ink hover:bg-ink/90 text-bg text-[14px] font-medium px-6 py-2.5 rounded-xl transition-colors">
                             Logga in
                         </Link>
                     </>
@@ -62,7 +62,7 @@ function VerifyEmailContent() {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                             </svg>
                         </div>
-                        <h1 className="font-display text-xl font-bold text-ink">Verifiering misslyckades</h1>
+                        <h1 className="headline text-[24px] text-ink">Verifiering misslyckades</h1>
                         <p className="text-muted text-sm">{message}</p>
                         <Link href="/auth" className="inline-block mt-2 text-sm text-accent hover:text-accent/80 transition-colors font-medium cursor-pointer">
                             Tillbaka till inloggning

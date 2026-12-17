@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Syne, DM_Sans, DM_Mono } from "next/font/google";
+import { IBM_Plex_Sans, Newsreader } from "next/font/google";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,25 +11,21 @@ import { SITE_URL } from "@/lib/site";
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/next';
 
-const syne = Syne({
+// UI and figures: IBM Plex Sans, an engineered grotesk with true tabular digits.
+const plex = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-syne",
+  variable: "--font-plex",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
-const dmSans = DM_Sans({
+// Page titles: Newsreader, a text serif made for news, for a financial-press voice.
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-newsreader",
   display: "swap",
-  weight: ["300", "400", "500"],
-});
-
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  variable: "--font-dm-mono",
-  display: "swap",
-  weight: ["400", "500"],
+  weight: ["500", "600"],
+  style: ["normal"],
 });
 
 export const metadata: Metadata = {
@@ -64,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="sv" className={`${syne.variable} ${dmSans.variable} ${dmMono.variable}`} suppressHydrationWarning>
+    <html lang="sv" className={`${plex.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <head>
         {/* Prevent flash of wrong theme before React hydrates */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||(!t&&window.matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.classList.add('light');}catch(e){}})()` }} />
@@ -72,8 +68,14 @@ export default function RootLayout({
       <body className="bg-bg text-ink flex flex-col min-h-screen">
         <ThemeProvider>
           <AuthProvider>
+            <a
+              href="#innehall"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:font-medium focus:text-bg"
+            >
+              Hoppa till innehållet
+            </a>
             <Header />
-            <div className="flex-1">{children}</div>
+            <div id="innehall" className="flex-1">{children}</div>
             <Footer />
           </AuthProvider>
         </ThemeProvider>
