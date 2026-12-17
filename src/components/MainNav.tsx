@@ -38,7 +38,7 @@ export default function MainNav({ layout = "bar" }: { layout?: "bar" | "tabs" })
         const active = match(pathname);
         const base = tabs
           ? "shrink-0 whitespace-nowrap border-b-2 px-2.5 pb-2.5 pt-1 text-[14px] font-medium transition-colors"
-          : "rounded-lg px-3 py-1.5 text-[14px] font-medium transition-colors";
+          : "whitespace-nowrap rounded-lg px-3 py-1.5 text-[14px] font-medium transition-colors";
         const state = tabs
           ? active
             ? "border-accent text-ink"
