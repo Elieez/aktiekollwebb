@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTheme } from "@/components/ThemeProvider";
 import { InsiderTrade } from "@/lib/types/InsiderTrade";
-import { formatMoney } from "@/lib/utils";
-import { 
+import { formatMoney, formatMoneyCompact, formatTradeTime } from "@/lib/utils";
+import PanelHeader from "@/components/PanelHeader";
+import {
   getInsiderTrades,
   getInsiderTradesBySymbol,
 } from "@/lib/actions/insider-trades";
@@ -18,270 +19,197 @@ interface TradesListProps {
   title?: string;
 }
 
-const getTransactionTypeColor = (type: string, isLight: boolean) => {
+const badgeClass = (type: string) => {
   switch (type) {
-    case 'Förvärv':
-      return {
-        badge: isLight ? 'bg-[rgba(22,163,74,0.15)] text-[#15803d]' : 'bg-[rgba(77,235,168,0.1)] text-[#4deba8]',
-        dot: isLight ? 'bg-[#16a34a]' : 'bg-green-600',
-      };
-    case 'Avyttring':
-      return {
-        badge: isLight ? 'bg-[rgba(196,57,24,0.12)] text-[#c43918]' : 'bg-[rgba(240,107,77,0.1)] text-[#f06b4d]',
-        dot: 'bg-red-600',
-      };
-    case 'Teckning':
-      return { badge: 'bg-[rgba(10,100,188,0.1)] text-[#0a64bc]', dot: 'bg-blue-600' };
-    case 'Tilldelning':
-      return {
-        badge: isLight ? 'bg-[rgba(120,100,0,0.12)] text-[#786400]' : 'bg-[rgba(255,238,140,0.1)] text-[#ffee8c]',
-        dot: 'bg-yellow-600',
-      };
-    default:
-      return { badge: 'bg-[rgba(128,128,128,0.1)] text-muted', dot: 'bg-gray-600' };
+    case 'Förvärv':     return 'bg-buy-dim text-buy';
+    case 'Avyttring':   return 'bg-sell-dim text-sell';
+    case 'Teckning':    return 'bg-info-dim text-info';
+    case 'Tilldelning': return 'bg-bg3 text-muted';
+    default:            return 'bg-bg3 text-muted';
   }
 };
 
-const formatNumber = (num: number) => {
-  return new Intl.NumberFormat('sv-SE').format(num);
-};
-
-const mapPosition = (position: string) => {
-  if (
-    position ===
-    'Annan medlem i bolagets administrations-, lednings- eller kontrollorgan'
-  ) {
-    return 'Övrig medlem i ledning';
-  }
-  return position;
-};
-
-const typeAbbr = (type: string) => {
+const shortType = (type: string) => {
   switch (type) {
-    case 'Förvärv':   return 'KÖP';
-    case 'Avyttring': return 'SÄLJ';
-    case 'Teckning':  return 'TEC';
-    case 'Tilldelning': return 'TIL';
-    default:          return type.slice(0, 3).toUpperCase();
+    case 'Förvärv':   return 'Köp';
+    case 'Avyttring': return 'Sälj';
+    default:          return type;
   }
 };
 
-const formatDate = (dateString: string) => {
-  const date = new Date(dateString);
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const yesterday = new Date(today);
-  yesterday.setDate(today.getDate() - 1);
+const formatNumber = (num: number) => new Intl.NumberFormat('sv-SE').format(num);
 
-  const time = date.toLocaleTimeString('sv-SE', {
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-  if (date >= today && date < new Date(today.getTime() + 86400000)) {
-    return `Idag ${time}`;
-  }
+const mapPosition = (position: string) =>
+  position === 'Annan medlem i bolagets administrations-, lednings- eller kontrollorgan'
+    ? 'Övrig i ledningen'
+    : position;
 
-  if (date >= yesterday && date < today) {
-    return `Igår ${time}`;
-  }
+const stockHref = (symbol?: string | null) =>
+  symbol && symbol !== 'UNRESOLVED' ? `/stocks/${symbol.replace(/\.ST$/i, '')}.ST` : undefined;
 
-  const dayMonth = date
-    .toLocaleDateString('sv-SE', { month: 'short', day: '2-digit' })
-    .replace(/\//g, ' ');
+const th = "px-3 py-2.5 text-[13px] font-medium text-faint sm:px-4";
+const td = "px-3 py-3 sm:px-4";
 
-  return `${dayMonth} ${time}`;
-};
- 
-export default function TradesList({ 
-  trades, 
-  enablePagination = false, 
+export default function TradesList({
+  trades,
+  enablePagination = false,
   symbol,
   variant = 'home',
-  title 
+  title,
 }: TradesListProps) {
   const router = useRouter();
-  const { theme } = useTheme();
-  const isLight = theme === 'light';
   const pageSize = symbol ? 10 : 15;
   const [items, setItems] = useState(trades);
   const [page, setPage] = useState(1);
   const [isPending, startTransition] = useTransition();
   const [hasMore, setHasMore] = useState(trades.length >= pageSize);
-  
+  const [loadError, setLoadError] = useState(false);
+  const isStock = variant === 'stock';
+
   const loadMore = () => {
     startTransition(async () => {
       const nextPage = page + 1;
-
-      let more: InsiderTrade[] = [];
-
-      if (symbol) {
-        const skip = (nextPage - 1) * pageSize;
-        more = await getInsiderTradesBySymbol(symbol, skip, pageSize);
-      } else {
-        more = await getInsiderTrades(nextPage, pageSize);
-      }
-      
-      setItems(prev => [...prev, ...more]);
-      setPage(nextPage);
-
-      if (more.length < pageSize) {
-        setHasMore(false);
+      try {
+        const more = symbol
+          ? await getInsiderTradesBySymbol(symbol, (nextPage - 1) * pageSize, pageSize)
+          : await getInsiderTrades(nextPage, pageSize);
+        setItems(prev => [...prev, ...more]);
+        setPage(nextPage);
+        setLoadError(false);
+        if (more.length < pageSize) setHasMore(false);
+      } catch {
+        setLoadError(true);
       }
     });
   };
 
-    const headers = variant === 'stock'
-  ? [
-      { label: "Insider", align: "left", hideClass: "" },
-      { label: "Roll", align: "left", hideClass: "hidden xl:table-cell" },
-      { label: "Typ", align: "left", hideClass: "" },
-      { label: "Antal", align: "right", hideClass: "hidden md:table-cell" },
-      { label: "Pris/aktie", align: "right", hideClass: "hidden md:table-cell" },
-      { label: "Totalt värde", align: "right", hideClass: "" },
-      { label: "Datum", align: "right", hideClass: "hidden sm:table-cell" }
-    ]
-  : [
-      { label: "Bolag", align: "left", hideClass: "" },
-      { label: "Insider", align: "left", hideClass: "hidden sm:table-cell" },
-      { label: "Roll", align: "left", hideClass: "hidden xl:table-cell" },
-      { label: "Typ", align: "left", hideClass: "" },
-      { label: "Totalt värde", align: "right", hideClass: "" },
-      { label: "Datum", align: "right", hideClass: "hidden sm:table-cell" }
-    ];
-
-    const defaultTitle = variant === 'stock' 
-      ? 'Insideraffärer' 
-      : 'Senaste insideraffärer';
+  const heading = title || (isStock ? 'Insideraffärer' : 'Senaste insideraffärer');
 
   return (
-    <div>
-      {/* Section header */}
-      <div className="mb-4 px-1 flex items-center justify-between">
-        <h2 className="font-display text-[13px] font-semibold uppercase tracking-[0.06em] text-muted">
-          {title || defaultTitle}
-        </h2>
-      </div>
+    <div className="panel overflow-hidden">
+      <PanelHeader
+        title={heading}
+        note={isStock ? 'Rapporterade till Finansinspektionen' : 'Nyast först, från Finansinspektionens insynsregister'}
+      />
 
-      {/* Table */}
-      <div className="overflow-hidden rounded-xl border border-border bg-bg2 card-shadow">
-        <table className="w-full border-collapse">
-          <thead>
-            <tr className="border-b border-border bg-bg3">
-            {headers.map((h) => (
-              <th
-                key={h.label}
-                className={`px-3 py-3 sm:px-4 font-display text-[11px] font-semibold uppercase tracking-widest text-faint
-                  ${h.align === "right" ? "text-right" : "text-left"} ${h.hideClass}`}
-                >
-                  {h.label}
-                </th>
-            ))}
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((t, idx) => {
-              const colors = getTransactionTypeColor(t.transactionType, isLight);
-              const rawSymbol = t.symbol;
-              const canNavigate = !!rawSymbol && rawSymbol !== 'UNRESOLVED';
-              const handleRowClick = canNavigate
-                ? () => {
-                    const base = rawSymbol.replace(/\.ST$/i, '');
-                    router.push(`/stocks/${base}.ST`);
-                  }
-                : undefined;
-              return (
-                <tr
-                  key={idx}
-                  onClick={handleRowClick}
-                  className={`border-b border-border transition-colors duration-100 last:border-b-0 ${canNavigate ? 'cursor-pointer hover:bg-bg3' : 'cursor-default'}`}>
-                  {variant === 'home' && (
-                    <td className="px-3 py-3.5 sm:px-4">
-                      <span className="text-[13px] font-medium text-ink leading-none">{t.companyName}</span>
+      {items.length === 0 ? (
+        <p className="px-5 py-8 text-[14px] text-muted">
+          {isStock ? 'Inga insideraffärer rapporterade för bolaget det senaste året.' : 'Inga affärer att visa just nu.'}
+        </p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse">
+            <thead>
+              <tr className="border-b border-border text-left">
+                {!isStock && <th className={th}>Bolag</th>}
+                <th className={`${th} ${isStock ? '' : 'hidden md:table-cell'}`}>Insider</th>
+                <th className={`${th} hidden 2xl:table-cell`}>Roll</th>
+                <th className={th}>Typ</th>
+                {isStock && <th className={`${th} hidden text-right md:table-cell`}>Antal</th>}
+                {isStock && <th className={`${th} hidden text-right md:table-cell`}>Pris</th>}
+                <th className={`${th} text-right`}>Värde</th>
+                <th className={`${th} hidden text-right sm:table-cell`}>Publicerad</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((t, idx) => {
+                const href = stockHref(t.symbol);
+                const when = formatTradeTime(t.publishingDate);
+                return (
+                  <tr
+                    key={idx}
+                    onClick={href && !isStock ? () => router.push(href) : undefined}
+                    className={`border-b border-border last:border-b-0 ${href && !isStock ? 'cursor-pointer transition-colors hover:bg-bg3' : ''}`}
+                  >
+                    {!isStock && (
+                      <td className={td}>
+                        {href ? (
+                          <Link
+                            href={href}
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-[14px] font-medium text-ink hover:underline hover:underline-offset-4"
+                          >
+                            {t.companyName}
+                          </Link>
+                        ) : (
+                          <span className="text-[14px] font-medium text-ink">{t.companyName}</span>
+                        )}
+                        {/* Insider under the company on small screens */}
+                        <div className="truncate text-[13px] text-faint md:hidden">{t.insiderName}</div>
+                      </td>
+                    )}
+
+                    <td className={`${td} ${isStock ? '' : 'hidden md:table-cell'}`}>
+                      <div className="text-[14px] text-ink/85">{t.insiderName}</div>
+                      {/* Role moves under the name until the Roll column has room */}
+                      <div className="max-w-60 truncate text-[12px] text-faint" title={t.position || undefined}>
+                        <span className="2xl:hidden">
+                          {mapPosition(t.position)}
+                          {t.isCloselyAssociated && ', närstående'}
+                        </span>
+                        {t.isCloselyAssociated && <span className="hidden 2xl:inline">Närstående</span>}
+                      </div>
                     </td>
-                  )}
 
-                  <td className={`px-3 py-3.5 text-[13px] text-muted sm:px-4 ${variant === 'home' ? 'hidden sm:table-cell' : ''}`}>{t.insiderName}</td>
+                    <td className={`${td} hidden max-w-56 2xl:table-cell`}>
+                      <div className="truncate text-[13px] text-faint" title={t.position || '-'}>
+                        {mapPosition(t.position)}
+                      </div>
+                    </td>
 
-                  <td className="hidden px-3 py-3.5 max-w-50 sm:px-4 xl:table-cell">
-                    <div className="truncate text-[12px] text-faint" title={t.position || '-'}>
-                      {mapPosition(t.position)}
-                    </div>
-                  </td>
+                    <td className={td}>
+                      <span className={`inline-flex whitespace-nowrap rounded px-1.5 py-0.5 text-[12px] font-medium ${badgeClass(t.transactionType)}`}>
+                        <span className="sm:hidden">{shortType(t.transactionType)}</span>
+                        <span className="hidden sm:inline">{t.transactionType}</span>
+                      </span>
+                    </td>
 
-                  <td className="px-3 py-3.5 sm:px-4">
-                    {/* Mobile: abbreviated label */}
-                    <span className={`sm:hidden inline-flex items-center gap-1 rounded-md px-1.5 py-1 font-mono text-[10px] font-semibold ${colors.badge}`}>
-                      <span className={`inline-block h-1.5 w-1.5 rounded-full shrink-0 ${colors.dot}`}/>
-                      {typeAbbr(t.transactionType)}
-                    </span>
-                    {/* Desktop: full badge */}
-                    <span className={`hidden sm:inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-[11px] font-semibold ${colors.badge}`}>
-                      <span className={`inline-block h-1.5 w-1.5 rounded-full ${colors.dot}`}/>
-                      {t.transactionType}
-                    </span>
-                  </td>
-
-                  {variant === 'stock' && (
-                    <>
-                      <td className="hidden px-3 py-3.5 text-right sm:px-4 md:table-cell">
-                        <span className="font-mono text-[13px] text-ink">
+                    {isStock && (
+                      <>
+                        <td className={`${td} hidden text-right font-mono tnum text-[14px] text-ink md:table-cell`}>
                           {formatNumber(t.shares)}
-                        </span>
-                        <span className="ml-1 text-[12px] text-faint">st</span>
-                      </td>
-                      <td className="hidden px-3 py-3.5 text-right sm:px-4 md:table-cell">
-                        <span className="font-mono text-[13px] text-ink">
+                        </td>
+                        <td className={`${td} hidden text-right font-mono text-[14px] text-ink md:table-cell`}>
                           {formatMoney(t.price, t.currency, true)}
-                        </span>
-                      </td>
-                    </>
-                  )}
+                        </td>
+                      </>
+                    )}
 
-                  <td className="px-3 py-3.5 sm:px-4">
-                    <div className="font-mono text-[13px] font-medium text-ink text-right whitespace-nowrap">
-                      {formatMoney(t.shares * t.price, t.currency)}
-                    </div>
-                    <div suppressHydrationWarning className="mt-0.5 font-mono text-[11px] text-faint text-right whitespace-nowrap sm:hidden">
-                      {formatDate(t.publishingDate)}
-                    </div>
-                  </td>
+                    <td className={`${td} text-right`}>
+                      <div className="whitespace-nowrap font-mono text-[14px] font-medium text-ink">
+                        <span className="sm:hidden">{formatMoneyCompact(t.shares * t.price, t.currency)}</span>
+                        <span className="tnum hidden sm:inline">{formatMoney(t.shares * t.price, t.currency)}</span>
+                      </div>
+                      <div suppressHydrationWarning className="whitespace-nowrap font-mono text-[12px] text-faint sm:hidden">
+                        {when}
+                      </div>
+                    </td>
 
-                  <td suppressHydrationWarning className="hidden px-3 py-3.5 text-right font-mono text-[12px] whitespace-nowrap text-faint sm:table-cell sm:px-4">
-                    {formatDate(t.publishingDate)}
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-        
-      </div>
+                    <td suppressHydrationWarning className={`${td} hidden whitespace-nowrap text-right font-mono text-[13px] text-faint sm:table-cell`}>
+                      {when}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
       {enablePagination && hasMore && (
-        <div className="p-6 text-center">
+        <div className="border-t border-border p-3">
           <button
             onClick={loadMore}
             disabled={isPending}
-            className="
-              w-full
-              rounded-xl
-              border border-white/8
-              bg-bg2
-              px-4 py-2.5
-              font-display text-[12px] font-medium uppercase tracking-[0.06em]
-              text-muted
-              transition-all duration-200
-
-              hover:bg-bg3
-              hover:text-ink
-              hover:border-white/12
-              cursor-pointer
-
-              disabled:opacity-40
-              disabled:cursor-not-allowed
-            "
+            className="h-10 w-full rounded-lg text-[14px] font-medium text-muted transition-colors hover:bg-bg3 hover:text-ink disabled:cursor-wait disabled:opacity-50 cursor-pointer"
           >
-            {isPending ? "Laddar..." : "Visa mer"}
+            {isPending ? 'Hämtar fler…' : `Visa ${pageSize} till`}
           </button>
+          {loadError && (
+            <p role="alert" className="mt-2 text-center text-[13px] text-sell">
+              Det gick inte att hämta fler affärer. Försök igen.
+            </p>
+          )}
         </div>
       )}
     </div>

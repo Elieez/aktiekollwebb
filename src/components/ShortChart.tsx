@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useTheme } from '@/components/ThemeProvider';
 import type { SeriesPoint } from '@/lib/types/ShortPosition';
+import { chartTheme, chartFont } from '@/lib/chart-theme';
 import {
   createChart,
   CrosshairMode,
@@ -18,13 +19,11 @@ interface ShortChartProps {
   significantSeries: SeriesPoint[];
 }
 
-const palette = (isLight: boolean) => ({
-  accent: isLight ? '#16a34a' : '#c8f04d',
-  muted: isLight ? '#6b6560' : '#8a8a8a',
-  scaleText: isLight ? '#6b6560' : '#555555',
-  cross: isLight ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,0.12)',
-  grid: isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.04)',
-});
+const palette = (isLight: boolean) => {
+  const c = chartTheme(isLight);
+  // The total short interest is the sell side of the story, so it draws in the sell colour.
+  return { accent: c.sell, muted: c.text, scaleText: c.scaleText, cross: c.cross, grid: c.grid };
+};
 
 // API dates are offset-less business days ("2026-11-26T00:00:00"); use the day string so the
 // chart never shifts a day through timezone conversion.
@@ -67,13 +66,16 @@ export default function ShortChart({ totalSeries, significantSeries }: ShortChar
       layout: {
         background: { color: 'transparent' },
         textColor: c.muted,
-        fontFamily: "'DM Mono', monospace",
+        fontFamily: chartFont(),
         fontSize: 11,
       },
       rightPriceScale: { borderVisible: false, textColor: c.scaleText },
       leftPriceScale: { visible: false },
       timeScale: { borderVisible: false, rightOffset: 2 },
       localization: { priceFormatter: pctFormat },
+      // Let the mouse wheel scroll the page; zoom and pan by dragging or pinching.
+      handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+      handleScale: { mouseWheel: false, pinch: true, axisPressedMouseMove: true },
       crosshair: {
         mode: CrosshairMode.Normal,
         vertLine: { color: c.cross, width: 1, style: 0 },

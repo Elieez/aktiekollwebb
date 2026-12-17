@@ -54,26 +54,26 @@ function ResetPasswordContent() {
         <main className="flex min-h-screen items-center justify-center bg-bg p-6">
             <div className="max-w-sm w-full space-y-6">
                 <div>
-                    <h1 className="font-display text-2xl font-bold text-ink mb-1">Nytt lösenord</h1>
+                    <h1 className="headline text-[28px] text-ink mb-1">Nytt lösenord</h1>
                     <p className="text-muted text-sm">Välj ett nytt lösenord för ditt konto.</p>
                 </div>
 
                 <form onSubmit={onSubmit} className="space-y-4">
                     <div>
-                        <label className="block font-display text-[12px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">Nytt lösenord</label>
+                        <label className="block text-[14px] font-semibold text-muted mb-2">Nytt lösenord</label>
                         <input
                             type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)}
                             required minLength={8}
-                            className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
+                            className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
                             placeholder="••••••••"
                         />
                     </div>
                     <div>
-                        <label className="block font-display text-[12px] font-semibold uppercase tracking-[0.06em] text-muted mb-2">Bekräfta lösenord</label>
+                        <label className="block text-[14px] font-semibold text-muted mb-2">Bekräfta lösenord</label>
                         <input
                             type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)}
                             required minLength={8}
-                            className="w-full px-4 py-3 rounded-xl border border-white/[0.07] bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
+                            className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
                             placeholder="••••••••"
                         />
                     </div>
@@ -84,7 +84,7 @@ function ResetPasswordContent() {
 
                     <button
                         type="submit" disabled={loading}
-                        className="w-full bg-accent hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed text-bg font-display text-[13px] font-bold uppercase tracking-[0.06em] py-3 rounded-xl transition-colors cursor-pointer"
+                        className="w-full bg-ink hover:bg-ink/90 disabled:opacity-50 disabled:cursor-not-allowed text-bg text-[14px] font-medium py-3 rounded-xl transition-colors cursor-pointer"
                     >
                         {loading ? "Sparar…" : "Spara nytt lösenord"}
                     </button>

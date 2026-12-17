@@ -34,17 +34,19 @@ async function proxy(req: NextRequest, path: string[]): Promise<NextResponse> {
     reqHeaders.set(PROXY_SECRET_HEADER, PROXY_SECRET);
   }
 
-  const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
+  // Send the body as a buffer, not a stream: Node's fetch fails with "expected
+  // non-null body source" when the backend answers 401 to a streamed body.
+  const body = req.method !== 'GET' && req.method !== 'HEAD'
+    ? await req.arrayBuffer()
+    : undefined;
 
   const upstreamRes = await fetch(upstream, {
     method: req.method,
     headers: reqHeaders,
-    body: hasBody ? req.body : undefined,
+    body: body?.byteLength ? body : undefined,
     redirect: 'manual',
     cache: 'no-store',
-    // Node.js requires duplex:'half' when forwarding a streaming request body
-    ...(hasBody ? { duplex: 'half' } : {}),
-  } as RequestInit);
+  });
 
   const resHeaders = new Headers();
   upstreamRes.headers.forEach((value, key) => {

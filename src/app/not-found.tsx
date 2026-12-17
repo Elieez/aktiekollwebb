@@ -2,18 +2,27 @@ import Link from "next/link";
 
 export default function NotFound() {
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center bg-bg px-4 text-center">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-accent mb-4">404</p>
-            <h1 className="font-display text-3xl font-bold text-ink mb-3">Sidan hittades inte</h1>
-            <p className="text-sm text-muted max-w-xs mb-8">
-                Sidan du letar efter finns inte eller har flyttats.
+        <main className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
+            <p className="mb-3 font-mono text-[14px] font-medium text-faint">Fel 404</p>
+            <h1 className="mb-3 headline text-[34px] text-ink">Sidan hittades inte</h1>
+            <p className="mb-8 max-w-sm text-[15px] text-muted">
+                Adressen finns inte, eller så har sidan flyttats. Letar du efter ett bolag? Sök på namn
+                eller ticker i rutan högst upp.
             </p>
-            <Link
-                href="/"
-                className="rounded-xl bg-accent px-5 py-2.5 font-display text-[13px] font-bold uppercase tracking-[0.06em] text-bg hover:opacity-90 transition-opacity"
-            >
-                Tillbaka till startsidan
-            </Link>
+            <div className="flex flex-wrap justify-center gap-3">
+                <Link
+                    href="/"
+                    className="rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-bg transition-opacity hover:opacity-90"
+                >
+                    Till senaste insideraffärerna
+                </Link>
+                <Link
+                    href="/blankning"
+                    className="rounded-lg border border-border-soft px-5 py-2.5 text-[15px] font-medium text-ink transition-colors hover:bg-bg3"
+                >
+                    Mest blankade aktier
+                </Link>
+            </div>
         </main>
     );
 }

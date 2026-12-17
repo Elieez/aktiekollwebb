@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useTheme } from '@/components/ThemeProvider';
 import type { InsiderTrade } from '@/lib/types/InsiderTrade';
+import { chartTheme, chartFont } from '@/lib/chart-theme';
 import {
   createChart,
   CrosshairMode,
@@ -12,6 +13,8 @@ import {
   LineSeries,
   createSeriesMarkers,
   type SeriesMarker,
+  type ISeriesMarkersPluginApi,
+  type Time,
   type MouseEventParams,
   type LineData,
 } from 'lightweight-charts';
@@ -26,18 +29,14 @@ interface StockChartProps {
   trades?: InsiderTrade[];
 }
 
-const getTradeColor = (type: string) => {
+const getTradeColor = (type: string, isLight: boolean) => {
+  const c = chartTheme(isLight);
   switch (type) {
-    case 'Förvärv':
-      return '#4deba8';
-    case 'Avyttring':
-      return '#f06b4d';
-    case 'Teckning':
-      return '#4d94eb';
-    case 'Tilldelning':
-      return '#a84deb';
-    default:
-      return '#8a8a8a';
+    case 'Förvärv':     return c.buy;
+    case 'Avyttring':   return c.sell;
+    case 'Teckning':    return c.info;
+    case 'Tilldelning': return c.other;
+    default:            return c.text;
   }
 };
 
@@ -51,6 +50,7 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
   const chartRef = useRef<IChartApi | null>(null);
   const seriesRef = useRef<ISeriesApi<'Line'> | null>(null);
   const tooltipRef = useRef<HTMLDivElement | null>(null);
+  const markersRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
   const { theme } = useTheme();
   const themeRef = useRef(theme);
   themeRef.current = theme;
@@ -59,19 +59,20 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
   useEffect(() => {
     if (!containerRef.current) return;
     const isLight = document.documentElement.classList.contains('light');
+    const c = chartTheme(isLight);
 
     const chart = createChart(containerRef.current, {
       width: containerRef.current.clientWidth,
       height: containerRef.current.clientHeight || 300,
       layout: {
         background: { color: 'transparent' },
-        textColor: isLight ? '#6b6560' : '#8a8a8a',
-        fontFamily: "'DM Mono', monospace",
-        fontSize: 11,
+        textColor: c.text,
+        fontFamily: chartFont(),
+        fontSize: 12,
       },
       rightPriceScale: {
         borderVisible: false,
-        textColor: isLight ? '#6b6560' : '#555555',
+        textColor: c.scaleText,
       },
       leftPriceScale: { visible: false },
       timeScale: {
@@ -82,20 +83,23 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
         fixLeftEdge: false,
         fixRightEdge: false,
       },
+      // Let the mouse wheel scroll the page; zoom and pan by dragging or pinching.
+      handleScroll: { mouseWheel: false, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false },
+      handleScale: { mouseWheel: false, pinch: true, axisPressedMouseMove: true },
       crosshair: {
         mode: CrosshairMode.Normal,
-        vertLine: { color: isLight ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,0.12)', width: 1, style: 0 },
-        horzLine: { color: isLight ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,0.12)', width: 1, style: 0 },
+        vertLine: { color: c.cross, width: 1, style: 0 },
+        horzLine: { color: c.cross, width: 1, style: 0 },
       },
       grid: {
         vertLines: { visible: false },
-        horzLines: { color: isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.04)' },
+        horzLines: { color: c.grid },
       },
     });
     chartRef.current = chart;
 
     const lineSeries = chart.addSeries(LineSeries, {
-      color: isLight ? '#16a34a' : '#c8f04d',
+      color: c.line,
       lineWidth: 2,
     });
     seriesRef.current = lineSeries;
@@ -106,13 +110,13 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
       position: absolute;
       display: none;
       padding: 8px 12px;
-      border-radius: 8px;
+      border-radius: 4px;
       font-size: 12px;
-      font-family: 'DM Mono', monospace;
-      background: ${isLight ? '#ffffff' : '#181b1f'};
-      color: ${isLight ? '#1a1816' : '#f0ede8'};
-      border: ${isLight ? '1px solid rgba(0,0,0,0.08)' : 'none'};
-      box-shadow: ${isLight ? '0 2px 12px rgba(0,0,0,0.12)' : 'none'};
+      font-family: ${chartFont()};
+      background: ${c.tooltipBg};
+      color: ${c.tooltipInk};
+      border: ${c.tooltipBorder};
+      box-shadow: ${c.tooltipShadow};
       pointer-events: none;
       z-index: 1000;
       white-space: nowrap;
@@ -129,6 +133,7 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
 
     return () => {
       window.removeEventListener('resize', onResize);
+      markersRef.current = null;
       if (chartRef.current) {
         chartRef.current.remove();
         chartRef.current = null;
@@ -144,27 +149,26 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
     const tooltip = tooltipRef.current;
     if (!chart || !line) return;
 
-    const isLight = theme === 'light';
+    const c = chartTheme(theme === 'light');
 
     chart.applyOptions({
-      layout: { textColor: isLight ? '#6b6560' : '#8a8a8a' },
-      rightPriceScale: { textColor: isLight ? '#6b6560' : '#555555' },
+      layout: { textColor: c.text },
+      rightPriceScale: { textColor: c.scaleText },
       crosshair: {
-        vertLine: { color: isLight ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,0.12)' },
-        horzLine: { color: isLight ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,0.12)' },
+        vertLine: { color: c.cross },
+        horzLine: { color: c.cross },
       },
       grid: {
-        horzLines: { color: isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.04)' },
+        horzLines: { color: c.grid },
       },
     });
 
-    line.applyOptions({ color: isLight ? '#16a34a' : '#c8f04d' });
+    line.applyOptions({ color: c.line });
 
     if (tooltip) {
-      tooltip.style.background    = isLight ? '#ffffff' : '#181b1f';
-      tooltip.style.color         = isLight ? '#1a1816' : '#f0ede8';
-      tooltip.style.border        = isLight ? '1px solid rgba(0,0,0,0.08)' : 'none';
-      tooltip.style.boxShadow     = isLight ? '0 2px 12px rgba(0,0,0,0.12)' : 'none';
+      tooltip.style.background = c.tooltipBg;
+      tooltip.style.color      = c.tooltipInk;
+      tooltip.style.border     = c.tooltipBorder;
     }
   }, [theme]);
 
@@ -224,7 +228,7 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
       markers.push({
         time: time as UTCTimestamp,
         position: 'inBar',
-        color: getTradeColor(list[0].transactionType),
+        color: getTradeColor(list[0].transactionType, themeRef.current === 'light'),
         shape: 'circle',
         text: '',
       } as SeriesMarker<UTCTimestamp>);
@@ -234,7 +238,9 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
 
     // attach markers to the main line series using createSeriesMarkers (v5)
     try {
-      createSeriesMarkers(line, markers);
+      // One marker layer per chart; later runs (new data, theme change) just replace its markers.
+      if (markersRef.current) markersRef.current.setMarkers(markers);
+      else markersRef.current = createSeriesMarkers(line, markers);
     } catch {
       type S = ISeriesApi<'Line'> & { setMarkers?: (m: SeriesMarker<UTCTimestamp>[]) => void };
       (line as S).setMarkers?.(markers);
@@ -256,9 +262,10 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
       }
 
       const light = themeRef.current === 'light';
-      const textPrimary  = light ? '#1a1816' : '#f0ede8';
-      const textSecondary = light ? '#6b6560' : '#8a8a8a';
-      const textDim      = light ? '#a09890' : '#555';
+      const c = chartTheme(light);
+      const textPrimary   = c.tooltipInk;
+      const textSecondary = c.tooltipMuted;
+      const textDim       = c.tooltipFaint;
 
       const time = param.time as UTCTimestamp;
       const tradesAtTime = tradeLookup.get(time) ?? [];
@@ -271,7 +278,7 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
           ...tradesAtTime.slice(0, 3).map((t) =>
             makeRow(
               `${t.transactionType} ${t.price ?? '--'} ${t.currency ?? 'SEK'}`,
-              getTradeColor(t.transactionType),
+              getTradeColor(t.transactionType, light),
               'margin-top:4px',
             )
           ),
@@ -298,7 +305,7 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
       const d = new Date((param.time as number) * 1000);
       tooltip.replaceChildren(
         makeRow(d.toLocaleDateString('sv-SE'), textSecondary, 'margin-bottom:2px'),
-        makeRow(`${price.toLocaleString('sv-SE')} • SEK`, textPrimary),
+        makeRow(`${price.toLocaleString('sv-SE')} kr`, textPrimary),
       );
       tooltip.style.display = 'block';
       const x = param.point.x ?? 0;
@@ -319,7 +326,7 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
         cleanupUnsub?.();
       } catch {}
     };
-  }, [data, trades]);
+  }, [data, trades, theme]); // theme: redraw the markers in the new colours
 
   return (
     <div

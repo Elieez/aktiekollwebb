@@ -26,19 +26,15 @@ const features = [
 
 export default function OmPage() {
     return (
-        <main className="min-h-screen bg-bg">
+        <main className="min-h-screen">
 
             {/* Hero */}
             <div className="border-b border-border">
                 <div className="mx-auto max-w-3xl px-4 sm:px-8 pt-14 pb-12">
-                    <p className="mb-3 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
-                        Om tjänsten
-                    </p>
-                    <h1 className="font-display text-[clamp(28px,4vw,48px)] font-bold leading-[1.1] tracking-[-0.03em] text-ink mb-4">
-                        Öppenhet kring<br />
-                        <span className="text-accent">insiderhandel</span> på börsen
+                    <h1 className="headline text-[clamp(28px,4vw,48px)] text-ink mb-4">
+                        Öppenhet kring insiderhandel på börsen
                     </h1>
-                    <p className="text-sm leading-7 text-muted max-w-xl">
+                    <p className="max-w-[60ch] text-[17px] leading-relaxed text-muted">
                         AktieKoll är en gratis tjänst som samlar och presenterar offentlig insynsdata
                         från Finansinspektionen — så att du enkelt kan följa vad bolagsledare
                         gör med sina egna aktier.
@@ -51,12 +47,12 @@ export default function OmPage() {
                 {/* What is insider trading */}
                 <section className="space-y-4">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-dim">
-                            <Eye className="h-4 w-4 text-accent" />
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center text-muted">
+                            <Eye className="h-4 w-4 text-muted" />
                         </div>
-                        <h2 className="font-display text-lg font-bold text-ink">Vad är insynshandel?</h2>
+                        <h2 className="headline text-[22px] text-ink">Vad är insynshandel?</h2>
                     </div>
-                    <div className="space-y-3 text-sm leading-7 text-muted pl-11">
+                    <div className="space-y-3 text-[16px] leading-[1.7] text-muted sm:pl-11">
                         <p>
                             Insynspersoner är personer med tillgång till icke-offentlig information om ett börsbolag —
                             typiskt VD, CFO, styrelseledamöter och andra i ledningsgruppen.
@@ -75,12 +71,12 @@ export default function OmPage() {
                 {/* Why it matters */}
                 <section className="space-y-4">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-dim">
-                            <TrendingUp className="h-4 w-4 text-accent" />
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center text-muted">
+                            <TrendingUp className="h-4 w-4 text-muted" />
                         </div>
-                        <h2 className="font-display text-lg font-bold text-ink">Varför är det värdefullt?</h2>
+                        <h2 className="headline text-[22px] text-ink">Varför är det värdefullt?</h2>
                     </div>
-                    <div className="space-y-3 text-sm leading-7 text-muted pl-11">
+                    <div className="space-y-3 text-[16px] leading-[1.7] text-muted sm:pl-11">
                         <p>
                             Ingen känner ett bolag bättre än dess egna ledning. När en VD eller styrelseordförande
                             väljer att köpa aktier i det egna bolaget med sina privata pengar är det ett starkt
@@ -101,11 +97,11 @@ export default function OmPage() {
                 </section>
 
                 {/* Disclaimer */}
-                <section className="rounded-xl border border-border bg-bg2 p-5 flex gap-4">
+                <section className="panel p-5 flex gap-4">
                     <Shield className="h-5 w-5 text-faint shrink-0 mt-0.5" />
                     <div className="space-y-1">
                         <p className="text-sm font-medium text-ink">Inte finansiell rådgivning</p>
-                        <p className="text-xs leading-relaxed text-muted">
+                        <p className="text-[13px] leading-relaxed text-muted">
                             Informationen på AktieKoll är enbart i informationssyfte och utgör inte
                             finansiell rådgivning eller investeringsrekommendationer.
                             All handel med värdepapper sker på eget ansvar.
@@ -117,17 +113,17 @@ export default function OmPage() {
 
                 {/* Features */}
                 <section className="space-y-4">
-                    <h2 className="font-display text-[13px] font-semibold uppercase tracking-[0.06em] text-muted">
+                    <h2 className="headline text-[22px] text-ink">
                         Vad kan du göra med AktieKoll?
                     </h2>
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                         {features.map(({ icon: Icon, title, body }) => (
-                            <div key={title} className="rounded-xl border border-border bg-bg2 p-5 space-y-3">
-                                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-dim">
-                                    <Icon className="h-4 w-4 text-accent" />
+                            <div key={title} className="panel p-5 space-y-3">
+                                <div className="flex h-8 w-8 shrink-0 items-center justify-center text-muted">
+                                    <Icon className="h-4 w-4 text-muted" />
                                 </div>
-                                <h3 className="font-display text-sm font-semibold text-ink">{title}</h3>
-                                <p className="text-xs leading-relaxed text-muted">{body}</p>
+                                <h3 className="text-[15px] font-semibold text-ink">{title}</h3>
+                                <p className="text-[14px] leading-relaxed text-muted">{body}</p>
                             </div>
                         ))}
                     </div>
@@ -137,13 +133,13 @@ export default function OmPage() {
                 <section className="flex flex-col sm:flex-row gap-3">
                     <Link
                         href="/"
-                        className="inline-flex items-center justify-center rounded-xl bg-accent px-6 py-3 font-display text-[13px] font-bold uppercase tracking-[0.06em] text-bg hover:opacity-90 transition-opacity"
+                        className="inline-flex items-center justify-center rounded-xl bg-ink px-6 py-3 text-[14px] font-medium text-bg hover:opacity-90 transition-opacity"
                     >
                         Se senaste transaktionerna
                     </Link>
                     <Link
                         href="/auth"
-                        className="inline-flex items-center justify-center rounded-xl border border-border bg-bg2 px-6 py-3 font-display text-[13px] font-bold uppercase tracking-[0.06em] text-muted hover:text-ink transition-colors"
+                        className="inline-flex items-center justify-center rounded-xl border border-border bg-bg2 px-6 py-3 text-[15px] font-semibold text-muted hover:text-ink transition-colors"
                     >
                         Skapa gratis konto
                     </Link>

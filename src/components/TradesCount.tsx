@@ -1,65 +1,87 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { CompanyTradeCount } from "@/lib/types/CompanyTradeCount";
+import PanelHeader from "@/components/PanelHeader";
 
-interface TradesCountProps {
-  companies: CompanyTradeCount[];
-  title?: string;
-  variant: "buy" | "sell";
+interface Props {
+  buys: CompanyTradeCount[];
+  sells: CompanyTradeCount[];
+  className?: string;
 }
 
-export default function TradesCount({ companies, title, variant }: TradesCountProps) {
-  const isBuy = variant === "buy";
-  const titleColor = isBuy ? "text-buy" : "text-sell";
-  const barColor   = isBuy ? "bg-buy"   : "bg-sell";
-  const max = Math.max(...companies.map(c => c.transactionCount), 1);
+const stockHref = (symbol?: string | null) =>
+  symbol && symbol !== "UNRESOLVED" ? `/stocks/${symbol.replace(/\.ST$/i, "")}.ST` : undefined;
+
+/** "Denna månad": the companies with most insider buys or sells, one list at a time. */
+export default function TradesCount({ buys, sells, className = "" }: Props) {
+  const [view, setView] = useState<"buy" | "sell">("buy");
+  const companies = view === "buy" ? buys : sells;
+  const bar = view === "buy" ? "bg-buy" : "bg-sell";
+  const max = Math.max(...companies.map((c) => c.transactionCount), 1);
+
+  const tab = (v: "buy" | "sell", label: string) => (
+    <button
+      type="button"
+      aria-pressed={view === v}
+      onClick={() => setView(v)}
+      className={`rounded-sm px-2.5 py-1 text-[13px] font-medium transition-colors cursor-pointer ${
+        view === v ? "bg-bg2 text-ink shadow-sm" : "text-muted hover:text-ink"
+      }`}
+    >
+      {label}
+    </button>
+  );
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-bg2 card-shadow">
-      {/* Header */}
-      <div className="border-b border-border bg-bg3 px-3.5 py-3">
-        <div className={`font-display text-[11px] font-semibold uppercase tracking-widest ${titleColor}`}>
-          {title}
+    <div className={`panel overflow-hidden ${className}`}>
+      <PanelHeader title="Denna månad" note="Flest insideraffärer per bolag">
+        <div role="group" aria-label="Visa köp eller sälj" className="flex shrink-0 rounded bg-bg3 p-0.5">
+          {tab("buy", "Köpta")}
+          {tab("sell", "Sålda")}
         </div>
-        <div className="mt-0.5 text-[12px] text-faint">Topp 3 bolag</div>
-      </div>
+      </PanelHeader>
 
-      {/* Rows */}
-      {companies.map((company, i) => {
-        const canNavigate = !!company.symbol && company.symbol !== "UNRESOLVED";
-        const href = canNavigate
-          ? `/stocks/${company.symbol!.replace(/\.ST$/i, "")}.ST`
-          : undefined;
-
-        const rowClass =
-          "flex items-center gap-2.5 border-b border-border px-3.5 py-3 transition-colors duration-100 last:border-b-0 hover:bg-bg3" +
-          (canNavigate ? " cursor-pointer" : "");
-
-        const inner = (
-          <>
-            <span className="w-3.5 shrink-0 font-mono text-[11px] text-faint">{i + 1}</span>
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-[12px] font-medium text-ink leading-none mb-1" title={company.companyName || "-"}>
-                {company.companyName}
-              </div>
-              <div
-                className={`h-0.5 rounded-full transition-all duration-500 ${barColor} opacity-60`}
-                style={{ width: `${(company.transactionCount / max) * 100}%` }}
-              />
-              <div className="mt-1 text-[11px] text-faint">{company.transactionCount} transaktioner</div>
-            </div>
-          </>
-        );
-
-        return canNavigate ? (
-          <Link key={i} href={href!} className={rowClass}>
-            {inner}
-          </Link>
-        ) : (
-          <div key={i} className={rowClass}>
-            {inner}
-          </div>
-        );
-      })}
+      {companies.length === 0 ? (
+        <p className="px-5 py-6 text-[14px] text-muted">Inga affärer den här månaden än.</p>
+      ) : (
+        <ol>
+          {companies.map((company, i) => {
+            const href = stockHref(company.symbol);
+            const inner = (
+              <>
+                <span className="w-4 shrink-0 font-mono text-[13px] text-faint">{i + 1}</span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="truncate text-[14px] font-medium text-ink" title={company.companyName}>
+                      {company.companyName}
+                    </span>
+                    <span className="shrink-0 font-mono text-[13px] text-muted">
+                      {company.transactionCount} st
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-[3px] bg-bg3">
+                    <div className={`h-full ${bar}`} style={{ width: `${(company.transactionCount / max) * 100}%` }} />
+                  </div>
+                </div>
+              </>
+            );
+            const cls = "flex items-center gap-3 border-b border-border px-4 py-3 last:border-b-0 sm:px-5";
+            return (
+              <li key={`${view}-${i}`}>
+                {href ? (
+                  <Link href={href} className={`${cls} transition-colors hover:bg-bg3`}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <div className={cls}>{inner}</div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </div>
   );
 }

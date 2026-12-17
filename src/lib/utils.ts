@@ -29,3 +29,50 @@ export function formatMoney(amount: number, currency?: string | null, decimals =
     return `${new Intl.NumberFormat("sv-SE", { maximumFractionDigits: fraction }).format(amount)} ${code}`;
   }
 }
+
+const STOCKHOLM = "Europe/Stockholm";
+
+/** Calendar day in Stockholm, as "YYYY-MM-DD". */
+export function stockholmDay(d: Date | string): string {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: STOCKHOLM }).format(new Date(d));
+}
+
+/** "Idag 14:05", "Igår 09:12" or "12 dec 16:40", in Stockholm time. */
+export function formatTradeTime(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const time = new Intl.DateTimeFormat("sv-SE", { timeZone: STOCKHOLM, hour: "2-digit", minute: "2-digit" }).format(d);
+  const today = stockholmDay(new Date());
+  const yesterday = stockholmDay(new Date(Date.now() - 86_400_000));
+  const day = stockholmDay(d);
+  if (day === today) return `Idag ${time}`;
+  if (day === yesterday) return `Igår ${time}`;
+  const date = new Intl.DateTimeFormat("sv-SE", { timeZone: STOCKHOLM, day: "numeric", month: "short" })
+    .format(d)
+    .replace(/\.$/, "");
+  return `${date} ${time}`;
+}
+
+/** Compact SEK amount: "12,3 Mkr", "1,4 mdkr", "640 tkr". */
+export function formatCompactSek(v: number): string {
+  const one = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 1 });
+  // Thresholds sit just under each unit so 999 900 reads "1 Mkr", not "1000 tkr".
+  if (v >= 999_950_000) return `${one.format(v / 1_000_000_000)} mdkr`;
+  if (v >= 999_500) return `${one.format(v / 1_000_000)} Mkr`;
+  if (v >= 1_000) return `${Math.round(v / 1_000)} tkr`;
+  return `${Math.round(v)} kr`;
+}
+
+export type TradeKind = "buy" | "sell" | "other";
+
+/** Buys (incl. subscribing for new shares) and sells. Allotments and the rest are "other". */
+export function tradeKind(type: string): TradeKind {
+  if (type === "Förvärv" || type === "Teckning") return "buy";
+  if (type === "Avyttring") return "sell";
+  return "other";
+}
+
+/** Short amount for narrow screens: "1,2 mdkr", "129 tkr". Other currencies stay in full. */
+export function formatMoneyCompact(amount: number, currency?: string | null): string {
+  return isSek(currency) ? formatCompactSek(amount) : formatMoney(amount, currency);
+}

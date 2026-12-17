@@ -2,10 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
+import { cleanCompanyName } from "@/lib/utils";
 
 type Result = { symbol: string; description: string };
 
-export default function CompanySearch() {
+interface Props {
+  /** Show the "/" hint and let the "/" key focus this field (desktop header). */
+  showShortcut?: boolean;
+  autoFocus?: boolean;
+}
+
+export default function CompanySearch({ showShortcut = false, autoFocus = false }: Props) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Result[]>([]);
   const [open, setOpen] = useState(false);
@@ -14,7 +22,22 @@ export default function CompanySearch() {
 
   const router = useRouter();
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const listId = "company-search-listbox";
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listId = showShortcut ? "company-search-listbox" : "company-search-listbox-sm";
+
+  // "/" jumps to search from anywhere on the page, unless the person is typing.
+  useEffect(() => {
+    if (!showShortcut) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      e.preventDefault();
+      inputRef.current?.focus();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [showShortcut]);
 
   function onSelect(symbol: string) {
     const yahooSymbol = symbol.includes('.') ? symbol : `${symbol}.ST`;
@@ -88,59 +111,61 @@ export default function CompanySearch() {
       }
     } else if (e.key === "Escape") {
       setOpen(false);
+      inputRef.current?.blur();
     }
   }
 
   return (
-    <div ref={wrapperRef} className="relative max-w-120 flex-1">
-      {/* Icon */}
-      <svg
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-muted"
-          width="14"
-          height="14"
-          viewBox="0 0 16 16"
-          fill="none"
-        >
-          <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" strokeWidth="1.5" />
-          <path d="M10.5 10.5L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
+    <div ref={wrapperRef} className="relative w-full">
+      <Search
+        aria-hidden
+        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint"
+      />
 
-      {/* Input */}
       <input
-        type="text"
+        ref={inputRef}
+        type="search"
         value={query}
+        autoFocus={autoFocus}
         onChange={(e) => setQuery(e.target.value)}
         onFocus={() => results.length && setOpen(true)}
         onKeyDown={onKeyDown}
-        placeholder="Sök bolag, ticker..."
+        placeholder="Sök bolag eller ticker"
+        aria-label="Sök bolag eller ticker"
         role="combobox"
+        aria-autocomplete="list"
         aria-expanded={open}
         aria-controls={listId}
         aria-activedescendant={
           open && highlight >= 0 ? `${listId}-option-${highlight}` : undefined
         }
-        className="w-full rounded-lg border border-white/[0.07] bg-bg3 py-2 pl-9 pr-3 font-sans text-base sm:text-[13px]
-        text-ink placeholder:text-[#666] outline-none transition-colors focus:border-white/12"
+        className="h-10 w-full rounded-lg border border-border bg-bg2 pl-9 pr-10 text-base text-ink outline-none transition-colors
+        placeholder:text-faint hover:border-border-soft focus:border-accent/60 focus:bg-bg2 sm:text-[14px]
+        [&::-webkit-search-cancel-button]:hidden"
       />
 
-      {/* Dropdown */}
+      {showShortcut && !query && (
+        <kbd
+          aria-hidden
+          className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 rounded border border-border-soft px-1.5 text-[12px] leading-5 text-faint"
+        >
+          /
+        </kbd>
+      )}
+
       {open && (
         <ul
           id={listId}
           role="listbox"
-          className="
-            absolute mt-2 w-full max-h-64 overflow-y-auto 
-            rounded-xl 
-            border border-white/[0.07] 
-            bg-bg2 
-            shadow-[0_8px_30px_rgba(0,0,0,0.4)] backdrop-blur
-            dark-scrollbar">
-          {loading && (
-            <li className="px-4 py-3 text-sm text-[#555]">Söker…</li>
-          )}
+          aria-label="Sökresultat"
+          className="dark-scrollbar absolute z-50 mt-2 max-h-80 w-full overflow-y-auto rounded-xl border border-border-soft bg-bg2 py-1 shadow-[0_12px_40px_rgba(0,0,0,0.35)]"
+        >
+          {loading && <li className="px-4 py-3 text-[14px] text-muted">Söker…</li>}
 
           {!loading && results.length === 0 && query.length >= 2 && (
-            <li className="px-4 py-3 text-sm text-[#555]">Inga träffar</li>
+            <li className="px-4 py-3 text-[14px] text-muted">
+              Inget bolag matchar ”{query.trim()}”. Prova bolagets namn eller ticker, till exempel VOLV-B.
+            </li>
           )}
 
           {!loading &&
@@ -150,29 +175,17 @@ export default function CompanySearch() {
                 id={`${listId}-option-${i}`}
                 role="option"
                 aria-selected={i === highlight}
-                className={`
-                  px-4 py-3 
-                  cursor-pointer 
-                  transition-colors
-                  border-b border-white/4 last:border-b-0 
-                  
-                  ${
-                  i === highlight
-                  ? "bg-bg3"
-                  : "hover:bg-bg3"
+                className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 transition-colors ${
+                  i === highlight ? "bg-bg3" : ""
                 }`}
                 onMouseEnter={() => setHighlight(i)}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => onSelect(r.symbol)}
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[13px] text-ink font-medium">
-                    {r.description}
-                  </span>
-                  <span className="text-[12px] font-mono text-[#666]">
-                    ({r.symbol})
-                  </span>
-                </div>
+                <span className="truncate text-[14px] font-medium text-ink">{cleanCompanyName(r.description)}</span>
+                <span className="shrink-0 rounded-md bg-bg4 px-1.5 py-0.5 text-[12px] font-medium text-muted">
+                  {r.symbol}
+                </span>
               </li>
             ))}
         </ul>

@@ -15,24 +15,23 @@ export default function Error({
     }, [error]);
 
     return (
-        <main className="flex min-h-screen flex-col items-center justify-center bg-bg px-4 text-center">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-sell mb-4">Fel</p>
-            <h1 className="font-display text-3xl font-bold text-ink mb-3">Något gick fel</h1>
-            <p className="text-sm text-muted max-w-xs mb-8">
-                Ett oväntat fel inträffade. Försök igen eller gå tillbaka till startsidan.
+        <main className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
+            <h1 className="headline text-[34px] text-ink mb-3">Sidan kunde inte laddas</h1>
+            <p className="text-[15px] text-muted max-w-sm mb-8">
+                Datan gick inte att hämta just nu. Det brukar lösa sig om du försöker igen om en liten stund.
             </p>
             <div className="flex gap-3">
                 <button
                     onClick={reset}
-                    className="rounded-xl bg-accent px-5 py-2.5 font-display text-[13px] font-bold uppercase tracking-[0.06em] text-bg hover:opacity-90 transition-opacity cursor-pointer"
+                    className="rounded-lg bg-ink px-5 py-2.5 text-[14px] font-medium text-bg hover:opacity-90 transition-opacity cursor-pointer"
                 >
                     Försök igen
                 </button>
                 <Link
                     href="/"
-                    className="rounded-xl border border-border bg-bg2 px-5 py-2.5 font-display text-[13px] font-bold uppercase tracking-[0.06em] text-muted hover:text-ink transition-colors"
+                    className="rounded-lg border border-border-soft px-5 py-2.5 text-[15px] font-medium text-ink hover:bg-bg3 transition-colors"
                 >
-                    Startsidan
+                    Till startsidan
                 </Link>
             </div>
         </main>

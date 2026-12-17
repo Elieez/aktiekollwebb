@@ -9,17 +9,17 @@ export default function IntegritetspolicyPage() {
         <main className="min-h-screen bg-bg py-12 px-4">
             <div className="mx-auto max-w-2xl space-y-8">
                 <div>
-                    <Link href="/" className="text-xs text-faint hover:text-muted transition-colors">
+                    <Link href="/" className="text-[13px] text-faint hover:text-muted transition-colors">
                         ← Tillbaka
                     </Link>
-                    <h1 className="font-display text-3xl font-bold text-ink mt-4">Integritetspolicy</h1>
+                    <h1 className="headline text-[34px] text-ink mt-4">Integritetspolicy</h1>
                     <p className="text-faint text-sm mt-1">Senast uppdaterad: april 2026</p>
                 </div>
 
                 <div className="space-y-6 text-sm text-muted leading-relaxed">
 
                     <section className="space-y-2">
-                        <h2 className="font-display text-base font-semibold text-ink">1. Personuppgiftsansvarig</h2>
+                        <h2 className="text-[15px] font-semibold text-ink">1. Personuppgiftsansvarig</h2>
                         <p>
                             AktieKoll är personuppgiftsansvarig för behandlingen av dina personuppgifter i enlighet
                             med EU:s dataskyddsförordning (GDPR).
@@ -27,7 +27,7 @@ export default function IntegritetspolicyPage() {
                     </section>
 
                     <section className="space-y-2">
-                        <h2 className="font-display text-base font-semibold text-ink">2. Uppgifter vi samlar in</h2>
+                        <h2 className="text-[15px] font-semibold text-ink">2. Uppgifter vi samlar in</h2>
                         <p>Vi samlar in följande uppgifter när du skapar ett konto eller använder tjänsten:</p>
                         <ul className="list-disc list-inside space-y-1 pl-2">
                             <li><span className="text-ink font-medium">E-postadress</span> – för inloggning och notifikationer.</li>
@@ -47,7 +47,7 @@ export default function IntegritetspolicyPage() {
                     </section>
 
                     <section className="space-y-2">
-                        <h2 className="font-display text-base font-semibold text-ink">3. Syfte och rättslig grund</h2>
+                        <h2 className="text-[15px] font-semibold text-ink">3. Syfte och rättslig grund</h2>
                         <p>Vi behandlar dina uppgifter för att:</p>
                         <ul className="list-disc list-inside space-y-1 pl-2">
                             <li>tillhandahålla och förbättra tjänsten (berättigat intresse / avtal),</li>
@@ -58,7 +58,7 @@ export default function IntegritetspolicyPage() {
                     </section>
  
                     <section className="space-y-2">
-                        <h2 className="font-display text-base font-semibold text-ink">4. Lagring och säkerhet</h2>
+                        <h2 className="text-[15px] font-semibold text-ink">4. Lagring och säkerhet</h2>
                         <p>
                             Dina uppgifter lagras på säkra servrar inom EU. Lösenord lagras aldrig i klartext utan
                             krypteras med en erkänd hashalgoritm. Vi vidtar tekniska och organisatoriska åtgärder för
@@ -67,7 +67,7 @@ export default function IntegritetspolicyPage() {
                     </section>
 
                     <section className="space-y-2">
-                        <h2 className="font-display text-base font-semibold text-ink">5. Delning med tredje part</h2>
+                        <h2 className="text-[15px] font-semibold text-ink">5. Delning med tredje part</h2>
                         <p>
                             Vi säljer aldrig dina personuppgifter. Vi delar uppgifter med tredje part endast i den
                             utsträckning det krävs för att driva tjänsten. Nedan framgår de leverantörer vi använder:
@@ -83,7 +83,7 @@ export default function IntegritetspolicyPage() {
                     </section>
 
                     <section className="space-y-2">
-                        <h2 className="font-display text-base font-semibold text-ink">6. Dina rättigheter</h2>
+                        <h2 className="text-[15px] font-semibold text-ink">6. Dina rättigheter</h2>
                         <p>Enligt GDPR har du rätt att:</p>
                         <ul className="list-disc list-inside space-y-1 pl-2">
                             <li><span className="text-ink font-medium">Begära tillgång</span> till de uppgifter vi har om dig.</li>
@@ -98,7 +98,7 @@ export default function IntegritetspolicyPage() {
                     </section>
 
                     <section className="space-y-2">
-                        <h2 className="font-display text-base font-semibold text-ink">7. Lagringstid</h2>
+                        <h2 className="text-[15px] font-semibold text-ink">7. Lagringstid</h2>
                         <p>
                             Vi sparar dina uppgifter så länge ditt konto är aktivt. När du raderar ditt konto
                             raderas alla personuppgifter utan onödigt dröjsmål, senast inom 30 dagar.
@@ -106,7 +106,7 @@ export default function IntegritetspolicyPage() {
                     </section>
 
                     <section className="space-y-2">
-                        <h2 className="font-display text-base font-semibold text-ink">8. Cookies</h2>
+                        <h2 className="text-[15px] font-semibold text-ink">8. Cookies</h2>
                         <p>
                             Tjänsten använder en httpOnly-cookie för att hantera inloggningssessioner. Inga
                             spårningscookies eller reklamcookies används.
@@ -114,7 +114,7 @@ export default function IntegritetspolicyPage() {
                     </section>
 
                     <section className="space-y-2">
-                        <h2 className="font-display text-base font-semibold text-ink">9. Klagomål</h2>
+                        <h2 className="text-[15px] font-semibold text-ink">9. Klagomål</h2>
                         <p>
                             Om du anser att vi behandlar dina personuppgifter felaktigt har du rätt att lämna
                             klagomål till Integritetsskyddsmyndigheten (IMY) på{" "}
@@ -123,7 +123,7 @@ export default function IntegritetspolicyPage() {
                     </section>
 
                     <section className="space-y-2">
-                        <h2 className="font-display text-base font-semibold text-ink">10. Kontakt</h2>
+                        <h2 className="text-[15px] font-semibold text-ink">10. Kontakt</h2>
                         <p>
                             Frågor om vår integritetspolicy besvaras via e-post.
                         </p>
