@@ -8,18 +8,31 @@ const HOP_BY_HOP = new Set([
   'te', 'trailers', 'transfer-encoding', 'upgrade',
 ]);
 
+// The backend rate-limits per visitor but only sees this proxy's address. It trusts the
+// visitor address we send only when the secret matches its own Proxy__SharedSecret.
+const PROXY_SECRET = process.env.PROXY_SHARED_SECRET ?? '';
+const CLIENT_IP_HEADER = 'x-aktiekoll-client-ip';
+const PROXY_SECRET_HEADER = 'x-aktiekoll-proxy-secret';
+
 async function proxy(req: NextRequest, path: string[]): Promise<NextResponse> {
   const upstream = `${BACKEND}/${path.join('/')}${req.nextUrl.search}`;
 
   const reqHeaders = new Headers();
   req.headers.forEach((value, key) => {
-    if (key !== 'host' && !HOP_BY_HOP.has(key)) {
+    if (key !== 'host' && key !== CLIENT_IP_HEADER && key !== PROXY_SECRET_HEADER && !HOP_BY_HOP.has(key)) {
       reqHeaders.set(key, value);
     }
   });
   // Forward the original host so the backend builds correct OAuth redirect_uri
   const host = req.headers.get('host');
   if (host) reqHeaders.set('x-forwarded-host', host);
+
+  // Vercel overwrites x-forwarded-for, so a visitor cannot choose this value
+  const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0].trim();
+  if (PROXY_SECRET && clientIp) {
+    reqHeaders.set(CLIENT_IP_HEADER, clientIp);
+    reqHeaders.set(PROXY_SECRET_HEADER, PROXY_SECRET);
+  }
 
   const hasBody = req.method !== 'GET' && req.method !== 'HEAD';
 
