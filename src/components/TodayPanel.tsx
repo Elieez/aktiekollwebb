@@ -50,6 +50,11 @@ export default function TodayPanel({ stats, recent, className = "" }: Props) {
   const day = summarise(recent);
   if (!day) return null;
 
+  // The API counts the whole day; the page of recent trades may be cut off.
+  const apiTotal = day.isToday ? stats.todayCount : undefined;
+  const total = Math.max(apiTotal ?? 0, day.total);
+  const totalIsMinimum = day.capped && apiTotal === undefined;
+
   const directional = day.buys + day.sells;
   const buyShare = directional > 0 ? day.buys / directional : 0.5;
 
@@ -64,9 +69,9 @@ export default function TodayPanel({ stats, recent, className = "" }: Props) {
       <div className="flex flex-1 flex-col px-4 py-4 sm:px-5">
         <p className="text-[14px] text-muted">
           <span className="font-mono text-[28px] font-medium leading-none text-ink">
-            {nf.format(day.total)}{day.capped ? "+" : ""}
+            {nf.format(total)}{totalIsMinimum ? "+" : ""}
           </span>{" "}
-          {day.total === 1 ? "affär rapporterad" : "affärer rapporterade"}
+          {total === 1 ? "affär rapporterad" : "affärer rapporterade"}
         </p>
 
         <div
@@ -95,6 +100,7 @@ export default function TodayPanel({ stats, recent, className = "" }: Props) {
         </dl>
 
         <p className="mt-auto pt-5 text-[13px] text-faint">
+          {day.capped && <>Köp och sälj gäller de {nf.format(day.total)} senaste. </>}
           {day.other > 0 && <>{day.other} tilldelningar och övriga. </>}
           I år {nf.format(stats.totalTransactions)} affärer i {nf.format(stats.uniqueCompanies)} bolag.
         </p>
