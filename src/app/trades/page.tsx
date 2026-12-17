@@ -50,7 +50,7 @@ export default async function TradesPage() {
           role="region"
           aria-label="Översikt"
           tabIndex={0}
-          className={`no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:overflow-visible lg:px-0 ${
+          className={`no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:overflow-visible lg:px-0 ${
             hasShorts ? "lg:grid-cols-3" : "lg:grid-cols-2"
           }`}
         >

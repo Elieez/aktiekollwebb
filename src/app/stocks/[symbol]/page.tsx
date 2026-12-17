@@ -124,7 +124,7 @@ export default async function StockPage({ params }: PageProps) {
               </p>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <div className="text-left sm:text-right">
                 <p className="font-mono text-[28px] font-medium leading-none text-ink">
                   {quote.regularMarketPrice?.toLocaleString('sv-SE')}
