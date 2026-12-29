@@ -1,4 +1,5 @@
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? '';
+// Through this site's own proxy: the browser cannot reach the API directly.
+const API_BASE = '/api';
 
 export type FollowedCompany = {
     companyId: number;

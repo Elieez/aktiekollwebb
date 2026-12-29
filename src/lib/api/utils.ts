@@ -1,6 +1,6 @@
+import { API_KEY, BACKEND_URL } from "@/lib/backend";
+import { API_KEY_HEADER } from "@/lib/proxy-policy";
 import { ApiError } from "./errors";
-
-const backendUrl = process.env.NEXT_PUBLIC_API_URL;
 
 const DEFAULT_REVALIDATE = 300;
 
@@ -11,14 +11,16 @@ export async function get<T>(
     next?: NextFetchRequestConfig;
   }
 ): Promise<T> {
-  const url = `${backendUrl}/${endpoint}`;
+  const url = `${BACKEND_URL}/${endpoint}`;
 
   const response = await fetch(url, {
     method: "GET",
-    headers: { Accept: "application/json", ...options?.headers },
-    ...(typeof window === "undefined" && {
-      next: { revalidate: DEFAULT_REVALIDATE, ...options?.next },
-    }),
+    headers: {
+      Accept: "application/json",
+      ...(API_KEY && { [API_KEY_HEADER]: API_KEY }),
+      ...options?.headers,
+    },
+    next: { revalidate: DEFAULT_REVALIDATE, ...options?.next },
   });
 
   if (!response.ok)

@@ -91,6 +91,18 @@ Follows the **Next.js App Router** convention:
 
 ---
 
+## Configuration
+
+| Variable | Purpose |
+| :--- | :--- |
+| `NEXT_PUBLIC_API_URL` | Backend address including `/api`. Read on the server only; `BACKEND_URL` overrides it |
+| `AKTIEKOLL_API_KEY` | Secret. The key the backend requires, equal to its `ApiKeys__Website`. Never give it a `NEXT_PUBLIC_` name |
+| `PROXY_SHARED_SECRET` | Secret. Equal to the backend's `Proxy__SharedSecret`, so rate limits count per visitor |
+
+The browser never calls the backend. `/api/[...path]` forwards only the areas listed in `src/lib/proxy-policy.ts`; everything else is fetched on the server.
+
+---
+
 ## Pages Overview
 
 ### Trades — `/trades`
