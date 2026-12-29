@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
+import { displayTicker, stockPath } from "@/lib/stock-url";
 import { cleanCompanyName } from "@/lib/utils";
 
 type Result = { symbol: string; description: string };
@@ -40,8 +41,7 @@ export default function CompanySearch({ showShortcut = false, autoFocus = false 
   }, [showShortcut]);
 
   function onSelect(symbol: string) {
-    const yahooSymbol = symbol.includes('.') ? symbol : `${symbol}.ST`;
-    router.push(`/stocks/${yahooSymbol}`);
+    router.push(stockPath(symbol));
     setQuery("");
     setResults([]);
     setOpen(false);
@@ -164,7 +164,7 @@ export default function CompanySearch({ showShortcut = false, autoFocus = false 
 
           {!loading && results.length === 0 && query.length >= 2 && (
             <li className="px-4 py-3 text-[14px] text-muted">
-              Inget bolag matchar ”{query.trim()}”. Prova bolagets namn eller ticker, till exempel VOLV-B.
+              Inget bolag matchar ”{query.trim()}”. Prova bolagets namn eller ticker, till exempel VOLV B.
             </li>
           )}
 
@@ -184,7 +184,7 @@ export default function CompanySearch({ showShortcut = false, autoFocus = false 
               >
                 <span className="truncate text-[14px] font-medium text-ink">{cleanCompanyName(r.description)}</span>
                 <span className="shrink-0 rounded-md bg-bg4 px-1.5 py-0.5 text-[12px] font-medium text-muted">
-                  {r.symbol}
+                  {displayTicker(r.symbol)}
                 </span>
               </li>
             ))}
