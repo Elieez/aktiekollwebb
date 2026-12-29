@@ -3,14 +3,12 @@ import { searchCompanies } from '@/lib/api/companies';
 
 const QUERY_MAX_LENGTH = 100;
 
-const QUERY_ALLOWED = /^[\p{L}\p{N}\s.\-]+$/u;
-
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const raw = searchParams.get('query') ?? '';
-  const query = raw.trim().slice(0, QUERY_MAX_LENGTH);
+  const query = raw.normalize('NFC').trim().slice(0, QUERY_MAX_LENGTH);
 
-  if (query.length < 2 || !QUERY_ALLOWED.test(query)) {
+  if (query.length < 2) {
     return NextResponse.json([]);
   }
 
@@ -26,6 +24,7 @@ export async function GET(req: Request) {
       headers: { 'Cache-Control': 'public, max-age=3600, stale-while-revalidate=600' },
     });
   } catch {
-    return NextResponse.json([]);
+    // An empty list would tell the visitor that the company doesn't exist
+    return NextResponse.json({ error: 'Search is unavailable' }, { status: 502 });
   }
 }
