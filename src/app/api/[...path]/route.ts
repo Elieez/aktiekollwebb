@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-
-const BACKEND = (process.env.BACKEND_URL ?? process.env.NEXT_PUBLIC_API_URL ?? '').replace(/\/$/, '');
+import { API_KEY, BACKEND_URL } from '@/lib/backend';
+import { buildUpstreamHeaders, isAllowedProxyPath } from '@/lib/proxy-policy';
 
 // Hop-by-hop headers must not be forwarded between proxies
 const HOP_BY_HOP = new Set([
@@ -8,31 +8,15 @@ const HOP_BY_HOP = new Set([
   'te', 'trailers', 'transfer-encoding', 'upgrade',
 ]);
 
-// The backend rate-limits per visitor but only sees this proxy's address. It trusts the
-// visitor address we send only when the secret matches its own Proxy__SharedSecret.
 const PROXY_SECRET = process.env.PROXY_SHARED_SECRET ?? '';
-const CLIENT_IP_HEADER = 'x-aktiekoll-client-ip';
-const PROXY_SECRET_HEADER = 'x-aktiekoll-proxy-secret';
 
 async function proxy(req: NextRequest, path: string[]): Promise<NextResponse> {
-  const upstream = `${BACKEND}/${path.join('/')}${req.nextUrl.search}`;
-
-  const reqHeaders = new Headers();
-  req.headers.forEach((value, key) => {
-    if (key !== 'host' && key !== CLIENT_IP_HEADER && key !== PROXY_SECRET_HEADER && !HOP_BY_HOP.has(key)) {
-      reqHeaders.set(key, value);
-    }
-  });
-  // Forward the original host so the backend builds correct OAuth redirect_uri
-  const host = req.headers.get('host');
-  if (host) reqHeaders.set('x-forwarded-host', host);
-
-  // Vercel overwrites x-forwarded-for, so a visitor cannot choose this value
-  const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0].trim();
-  if (PROXY_SECRET && clientIp) {
-    reqHeaders.set(CLIENT_IP_HEADER, clientIp);
-    reqHeaders.set(PROXY_SECRET_HEADER, PROXY_SECRET);
+  if (!isAllowedProxyPath(path)) {
+    return NextResponse.json({ error: 'Not found' }, { status: 404 });
   }
+
+  const upstream = `${BACKEND_URL}/${path.join('/')}${req.nextUrl.search}`;
+  const reqHeaders = buildUpstreamHeaders(req.headers, { apiKey: API_KEY, proxySecret: PROXY_SECRET });
 
   // Send the body as a buffer, not a stream: Node's fetch fails with "expected
   // non-null body source" when the backend answers 401 to a streamed body.

@@ -1,10 +1,5 @@
 import type { NextConfig } from "next";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
-
-// Extract origin (protocol + host + port only)
-const API_ORIGIN = API_URL ? new URL(API_URL).origin : "";
-
 const securityHeaders = [
   // Prevent clickjacking
   { key: "X-Frame-Options", value: "DENY" },
@@ -37,8 +32,8 @@ const securityHeaders = [
       "font-src 'self' https://fonts.gstatic.com",
       // data: for SVG icons, blob: for chart canvas, googleusercontent for Google avatars
       "img-src 'self' data: blob: https://lh3.googleusercontent.com",
-      // Allow XHR/fetch to self and backend API
-      `connect-src 'self' ${API_ORIGIN}`,
+      // The browser only talks to this site; /api proxies to the backend
+      "connect-src 'self'",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
