@@ -1,3 +1,5 @@
+import { ApiError } from "./errors";
+
 const backendUrl = process.env.NEXT_PUBLIC_API_URL;
 
 const DEFAULT_REVALIDATE = 300;
@@ -20,7 +22,7 @@ export async function get<T>(
   });
 
   if (!response.ok)
-    throw new Error(`[get] ${url} failed (HTTP: ${response.status})`);
+    throw new ApiError(`[get] ${url} failed (HTTP: ${response.status})`, response.status);
 
   return (await response.json()) as T;
 }
