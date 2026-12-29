@@ -25,7 +25,7 @@ export async function searchCompanies(query: string, limit = 10) {
 
     return await get<CompanySearchResult[]>(
       `company/search?q=${encoded}&limit=${limit}`,
-      { next: { revalidate: 86400 } }
+      { next: { revalidate: 3600 } }
     );
 }
 
@@ -34,4 +34,8 @@ export async function getCompanyByCode(code: string) {
         `company/${encodeURIComponent(code)}`,
         { next: { revalidate: 3600 } }
     );
+}
+
+export async function getAllCompanies() {
+    return await get<Company[]>("company", { next: { revalidate: 3600 } });
 }
