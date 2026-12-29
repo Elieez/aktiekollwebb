@@ -6,9 +6,9 @@ import {
   formatInsiders,
   formatPercent,
   formatSince,
-  stockHref,
   type Tone,
 } from "@/lib/shorts-format";
+import { stockHref } from "@/lib/stock-url";
 
 // Rising shorts are bad (sell colour), falling are good (buy colour).
 const changeTone: Record<Tone, string> = {

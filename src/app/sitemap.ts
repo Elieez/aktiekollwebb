@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
+import { hasTicker, stockUrl, tickerCode } from "@/lib/stock-url";
 import { getTradedSymbols } from "@/lib/api/insider-trades";
 import { getMostShorted } from "@/lib/api/short-positions";
 
@@ -17,26 +18,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Stock pages are the main search-engine landing pages ("insiderhandel <bolag>").
     // If the backend is unavailable we still serve the static part of the sitemap.
-    const symbols = await getTradedSymbols().catch(() => []);
+    const symbols = (await getTradedSymbols().catch(() => [])).filter((s) => hasTicker(s.symbol));
     const stockPages: MetadataRoute.Sitemap = symbols.map((s) => ({
-        url: `${SITE_URL}/stocks/${encodeURIComponent(s.symbol)}`,
+        url: stockUrl(s.symbol),
         lastModified: new Date(s.lastTradeDate),
         changeFrequency: "daily",
         priority: 0.8,
     }));
 
     // Shorted stocks may lack insider trades; add them unless already listed. Errors -> skip.
-    const baseOf = (sym: string) => sym.replace(/\.ST$/i, "").toUpperCase();
-    const seen = new Set(symbols.map((s) => baseOf(s.symbol)));
+    const seen = new Set(symbols.map((s) => tickerCode(s.symbol)));
     const shorted = await getMostShorted("highest", 100);
     const shortedPages: MetadataRoute.Sitemap = [];
     for (const item of shorted?.items ?? []) {
-        if (!item.symbol) continue;
-        const symbol = item.symbol.replace(/\.ST$/i, "");
-        if (seen.has(symbol.toUpperCase())) continue;
-        seen.add(symbol.toUpperCase());
+        if (!hasTicker(item.symbol)) continue;
+        const symbol = tickerCode(item.symbol);
+        if (seen.has(symbol)) continue;
+        seen.add(symbol);
         shortedPages.push({
-            url: `${SITE_URL}/stocks/${encodeURIComponent(symbol)}`,
+            url: stockUrl(symbol),
             lastModified: now,
             changeFrequency: "daily",
             priority: 0.7,

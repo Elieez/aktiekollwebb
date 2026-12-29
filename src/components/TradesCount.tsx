@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CompanyTradeCount } from "@/lib/types/CompanyTradeCount";
+import { stockHref } from "@/lib/stock-url";
 import PanelHeader from "@/components/PanelHeader";
 
 interface Props {
@@ -10,9 +11,6 @@ interface Props {
   sells: CompanyTradeCount[];
   className?: string;
 }
-
-const stockHref = (symbol?: string | null) =>
-  symbol && symbol !== "UNRESOLVED" ? `/stocks/${symbol.replace(/\.ST$/i, "")}.ST` : undefined;
 
 /** "Denna månad": the companies with most insider buys or sells, one list at a time. */
 export default function TradesCount({ buys, sells, className = "" }: Props) {
