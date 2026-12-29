@@ -1,5 +1,6 @@
 import { API_KEY, BACKEND_URL } from "@/lib/backend";
 import { API_KEY_HEADER } from "@/lib/proxy-policy";
+import { ApiError } from "./errors";
 
 const DEFAULT_REVALIDATE = 300;
 
@@ -23,7 +24,7 @@ export async function get<T>(
   });
 
   if (!response.ok)
-    throw new Error(`[get] ${url} failed (HTTP: ${response.status})`);
+    throw new ApiError(`[get] ${url} failed (HTTP: ${response.status})`, response.status);
 
   return (await response.json()) as T;
 }

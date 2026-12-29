@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildUpstreamHeaders, isAllowedProxyPath } from "../src/lib/proxy-policy.ts";
+import { buildUpstreamHeaders, isAllowedProxyPath } from "./proxy-policy.ts";
 
 test("forwards only the API areas the browser uses", () => {
   assert.equal(isAllowedProxyPath(["auth", "google", "callback"]), true);

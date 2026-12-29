@@ -6,6 +6,7 @@ const groups = [
     title: "Data",
     links: [
       { href: "/", label: "Insideraffärer" },
+      { href: "/aktier", label: "Alla aktier A–Ö" },
       { href: "/blankning", label: "Mest blankade aktier" },
     ],
   },
