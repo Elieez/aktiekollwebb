@@ -36,6 +36,10 @@ interface ChartQuote {
   close: number;
 }
 
+// The chart marks a year of trades; the list below it starts with the latest ten.
+const CHART_TRADES = 100;
+const LIST_TRADES = 10;
+
 const SYMBOL_RE = /^[A-Za-z0-9.\-]{1,20}$/;
 
 /** Our code for the stock in the address, after sending odd spellings to its one address. */
@@ -69,7 +73,7 @@ const loadStock = cache(async (cleanSymbol: string) => {
   const [quote, chartRes, trades, companyData, countsBuy, countsSell, shorts] = await Promise.all([
     yahooFinance.quote(yahooSymbol).catch(() => null),
     yahooFinance.chart(yahooSymbol, { period1: start, period2: end, interval: "1d" }).catch(() => null),
-    getInsiderTradesBySymbol(cleanSymbol, 0, 10).catch(orIfMissing([])),
+    getInsiderTradesBySymbol(cleanSymbol, 0, CHART_TRADES).catch(orIfMissing([])),
     getCompanyByCode(cleanSymbol).catch(orIfMissing(null)),
     getCompanyTradesCountBuy(query).catch(orIfMissing([])),
     getCompanyTradesCountSell(query).catch(orIfMissing([])),
@@ -80,8 +84,8 @@ const loadStock = cache(async (cleanSymbol: string) => {
   if (!hasQuote && !companyData) return null;
 
   const companyName = cleanCompanyName(quote?.longName || quote?.shortName || companyData?.name || displayTicker(cleanSymbol));
-  const buyCount = countsBuy[0]?.transactionCount || 0;
-  const sellCount = countsSell[0]?.transactionCount || 0;
+  const buyCount = countsBuy.reduce((n, c) => n + c.transactionCount, 0);
+  const sellCount = countsSell.reduce((n, c) => n + c.transactionCount, 0);
 
   return {
     quote: hasQuote ? quote : null,
@@ -244,7 +248,7 @@ export default async function StockPage({ params }: PageProps) {
         </section>
 
         <TradesList
-          trades={trades}
+          trades={trades.slice(0, LIST_TRADES)}
           enablePagination
           symbol={cleanSymbol}
           variant="stock"

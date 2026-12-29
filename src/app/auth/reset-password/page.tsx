@@ -8,15 +8,14 @@ import { resetPasswordApi } from "@/lib/api/auth";
 function ResetPasswordContent() {
     const router  = useRouter();
     const params  = useSearchParams();
-    const email   = params.get("email") ?? "";
-    const token   = params.get("token") ?? "";
+    const code    = params.get("code") ?? "";
 
     const [newPassword,     setNewPassword]     = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [loading,         setLoading]         = useState(false);
     const [error,           setError]           = useState<string | null>(null);
 
-    if (!email || !token) {
+    if (!code) {
         return (
             <main className="flex min-h-screen items-center justify-center bg-bg p-6">
                 <div className="text-center space-y-3">
@@ -38,7 +37,7 @@ function ResetPasswordContent() {
         }
         setLoading(true);
         try {
-            await resetPasswordApi(email, token, newPassword);
+            await resetPasswordApi(code, newPassword);
             router.push("/auth?reset=success");
         } catch (err: unknown) {
             const msg = typeof err === "object" && err !== null && "error" in err

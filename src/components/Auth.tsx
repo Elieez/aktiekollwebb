@@ -31,9 +31,10 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 function parseJwt(token: string | null) {
     if (!token) return {};
     try {
-        const payload = token.split('.')[1];
-        const bin = typeof window !== 'undefined' ? atob(payload) : Buffer.from(payload, 'base64').toString('utf8');
-        return JSON.parse(bin);
+        // JWTs are base64url and UTF-8; plain atob() fails on "-" and "_" and garbles å, ä, ö.
+        const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        const bytes = Uint8Array.from(atob(payload), (c) => c.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
     } catch {
         return {};
     }
