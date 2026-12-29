@@ -10,7 +10,7 @@ import PanelHeader from "@/components/PanelHeader";
 import Link from "next/link";
 import FollowButton from "@/components/FollowButton";
 import { cleanCompanyName } from "@/lib/utils";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   getCompanyTradesCountBuy,
   getCompanyTradesCountSell,
@@ -22,7 +22,7 @@ import { orIfMissing } from "@/lib/api/errors";
 import { getStockIndex } from "@/lib/api/stock-index";
 import { SITE_URL } from "@/lib/site";
 import { stockDescription, stockJsonLd, stockSummary, stockTitle } from "@/lib/stock-seo";
-import { displayTicker, stockPath, stockUrl } from "@/lib/stock-url";
+import { displayTicker, stockPath, stockUrl, tickerCode, yahooTicker } from "@/lib/stock-url";
 import ShortInterestSection from "@/components/ShortInterestSection";
 
 const yahooFinance = new YahooFinance({ suppressNotices: ['yahooSurvey'] });
@@ -38,10 +38,13 @@ interface ChartQuote {
 
 const SYMBOL_RE = /^[A-Za-z0-9.\-]{1,20}$/;
 
-/** Yahoo's symbol and our own code. The metadata and the page must pass the same pair to share one load. */
-function symbolsOf(param: string): [yahooSymbol: string, cleanSymbol: string] {
-  const upper = param.toUpperCase();
-  return [upper.includes(".") ? upper : `${upper}.ST`, upper.replace(/\.ST$/, "")];
+/** Our code for the stock in the address, after sending odd spellings to its one address. */
+function codeFromParam(symbol: string): string {
+  if (!SYMBOL_RE.test(symbol)) notFound();
+  // /aktier/INVE-B and /aktier/inve-b.st go to /aktier/inve-b
+  const path = stockPath(symbol);
+  if (path !== `/aktier/${symbol}`) permanentRedirect(path);
+  return tickerCode(symbol);
 }
 
 // An empty list means: build no stock pages up front, but cache each one after its first visit.
@@ -56,7 +59,8 @@ export function generateStaticParams() {
  * The page stands on our own data, so a missing quote only hides the price. If our backend fails
  * this throws: a "not found" would make Google drop the page, while an error makes it come back later.
  */
-const loadStock = cache(async (yahooSymbol: string, cleanSymbol: string) => {
+const loadStock = cache(async (cleanSymbol: string) => {
+  const yahooSymbol = yahooTicker(cleanSymbol);
   const end = new Date();
   const start = new Date();
   start.setFullYear(end.getFullYear() - 1);
@@ -75,7 +79,7 @@ const loadStock = cache(async (yahooSymbol: string, cleanSymbol: string) => {
   const hasQuote = !!quote?.regularMarketPrice;
   if (!hasQuote && !companyData) return null;
 
-  const companyName = cleanCompanyName(quote?.longName || quote?.shortName || companyData?.name || cleanSymbol);
+  const companyName = cleanCompanyName(quote?.longName || quote?.shortName || companyData?.name || displayTicker(cleanSymbol));
   const buyCount = countsBuy[0]?.transactionCount || 0;
   const sellCount = countsSell[0]?.transactionCount || 0;
 
@@ -104,9 +108,7 @@ async function getRecentStocks(exceptCode: string) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { symbol } = await params;
-  if (!SYMBOL_RE.test(symbol)) notFound();
-
-  const stock = await loadStock(...symbolsOf(symbol));
+  const stock = await loadStock(codeFromParam(symbol));
   if (!stock) notFound();
 
   const title = stockTitle(stock.seo);
@@ -123,15 +125,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function StockPage({ params }: PageProps) {
   const { symbol } = await params;
-
-  if (!SYMBOL_RE.test(symbol)) {
-    return notFound();
-  }
-
-  const [yahooSymbol, cleanSymbol] = symbolsOf(symbol);
+  const cleanSymbol = codeFromParam(symbol);
 
   const [stock, recentStocks] = await Promise.all([
-    loadStock(yahooSymbol, cleanSymbol),
+    loadStock(cleanSymbol),
     getRecentStocks(cleanSymbol),
   ]);
   if (!stock) {
@@ -186,7 +183,7 @@ export default async function StockPage({ params }: PageProps) {
               {companyName}
             </h1>
             <p className="mt-1 flex items-center gap-2 text-[14px] text-muted">
-              <span className="rounded-md bg-bg3 px-1.5 py-0.5 text-[13px] font-medium text-ink">{cleanSymbol}</span>
+              <span className="rounded-md bg-bg3 px-1.5 py-0.5 text-[13px] font-medium text-ink">{seo.ticker}</span>
               Stockholmsbörsen
             </p>
             <p className="mt-3 max-w-[60ch] text-[14px] text-muted">{stockSummary(seo)}</p>
@@ -240,7 +237,7 @@ export default async function StockPage({ params }: PageProps) {
             </div>
           ) : (
             <div className="flex h-72 flex-col items-center justify-center gap-1 px-6 text-center">
-              <p className="text-[15px] font-medium text-ink">Ingen kursgraf för {cleanSymbol}</p>
+              <p className="text-[15px] font-medium text-ink">Ingen kursgraf för {seo.ticker}</p>
               <p className="text-[14px] text-muted">Kurshistoriken gick inte att hämta. Affärerna nedan gäller fortfarande.</p>
             </div>
           )}

@@ -49,6 +49,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    // Notification emails sent before 2027 link to /settings, which never existed.
+    return [{ source: "/settings", destination: "/installningar", permanent: true }];
+  },
   async headers() {
     return [
       {
