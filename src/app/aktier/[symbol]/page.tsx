@@ -39,6 +39,10 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
+// The chart marks a year of trades; the list below it starts with the latest ten.
+const CHART_TRADES = 100;
+const LIST_TRADES = 10;
+
 const SYMBOL_RE = /^[A-Za-z0-9.\-]{1,20}$/;
 
 /** Everything the page needs, or null if the quote can't be loaded. */
@@ -53,7 +57,7 @@ async function loadStock(yahooSymbol: string, cleanSymbol: string) {
       await Promise.all([
         yahooFinance.quote(yahooSymbol),
         yahooFinance.chart(yahooSymbol, { period1: start, period2: end, interval: "1d" }).catch(() => null),
-        getInsiderTradesBySymbol(cleanSymbol, 0, 10).catch(() => []),
+        getInsiderTradesBySymbol(cleanSymbol, 0, CHART_TRADES).catch(() => []),
         getCompanyByCode(cleanSymbol).catch(() => null),
         getCompanyTradesCountBuy(query).catch(() => []),
         getCompanyTradesCountSell(query).catch(() => []),
@@ -98,8 +102,8 @@ export default async function StockPage({ params }: PageProps) {
       }))
     : [];
 
-  const buyCount = companyTradeCountsBuy[0]?.transactionCount || 0;
-  const sellCount = companyTradeCountsSell[0]?.transactionCount || 0;
+  const buyCount = companyTradeCountsBuy.reduce((n, c) => n + c.transactionCount, 0);
+  const sellCount = companyTradeCountsSell.reduce((n, c) => n + c.transactionCount, 0);
 
   const companyTradeCounts = [buyCount, sellCount];
   const hasTransactions = trades.length > 0;
@@ -192,7 +196,7 @@ export default async function StockPage({ params }: PageProps) {
         </section>
 
         <TradesList
-          trades={trades}
+          trades={trades.slice(0, LIST_TRADES)}
           enablePagination
           symbol={cleanSymbol}
           variant="stock"

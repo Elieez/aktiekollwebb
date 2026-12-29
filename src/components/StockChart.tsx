@@ -52,8 +52,6 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
   const tooltipRef = useRef<HTMLDivElement | null>(null);
   const markersRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
   const { theme } = useTheme();
-  const themeRef = useRef(theme);
-  themeRef.current = theme;
 
   // create chart once — read initial theme directly from DOM to avoid FOUC
   useEffect(() => {
@@ -178,6 +176,7 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
     const line = seriesRef.current;
     const tooltip = tooltipRef.current;
     if (!chart || !line || !tooltip) return;
+    const light = theme === 'light';
 
     // price data (daily)
     const uniqueDates = new Map<string, number>();
@@ -228,7 +227,7 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
       markers.push({
         time: time as UTCTimestamp,
         position: 'inBar',
-        color: getTradeColor(list[0].transactionType, themeRef.current === 'light'),
+        color: getTradeColor(list[0].transactionType, light),
         shape: 'circle',
         text: '',
       } as SeriesMarker<UTCTimestamp>);
@@ -261,7 +260,6 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
         return;
       }
 
-      const light = themeRef.current === 'light';
       const c = chartTheme(light);
       const textPrimary   = c.tooltipInk;
       const textSecondary = c.tooltipMuted;
@@ -314,18 +312,8 @@ export default function StockChart({ data, trades = [] }: StockChartProps) {
       tooltip.style.top = `${y - 28}px`;
     };
 
-    const unsub: unknown = chart.subscribeCrosshairMove(handleMove);
-    let cleanupUnsub: (() => void) | undefined;
-    if (typeof unsub === 'function') cleanupUnsub = unsub as () => void;
-    else if (unsub && typeof (unsub as { unsubscribe: unknown }).unsubscribe === 'function') {
-      cleanupUnsub = () => ((unsub as { unsubscribe: () => void }).unsubscribe());
-    }
-
-    return () => {
-      try {
-        cleanupUnsub?.();
-      } catch {}
-    };
+    chart.subscribeCrosshairMove(handleMove);
+    return () => chart.unsubscribeCrosshairMove(handleMove);
   }, [data, trades, theme]); // theme: redraw the markers in the new colours
 
   return (

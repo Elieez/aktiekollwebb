@@ -39,7 +39,7 @@ export async function getInsiderTradesBySymbol(symbol: string, skip: number = 0,
 
 export async function getInsiderTradesStats(): Promise<TradeStats> {
   return await get<TradeStats>("insiderTrades/ytd-stats", {
-    next: { revalidate: 21600 }, 
+    next: { revalidate: 900 }, // includes today's count, which must not lag for hours
   });
 }
 

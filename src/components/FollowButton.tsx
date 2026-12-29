@@ -51,6 +51,9 @@ export default function FollowButton({ companyId, companyName }: FollowButtonPro
         );
     }
 
+    // The company isn't in our register, so there is nothing to follow.
+    if (companyId === 0) return null;
+
     // Still loading initial state
     if (isFollowing === null) {
         return (
