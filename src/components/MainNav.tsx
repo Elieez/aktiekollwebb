@@ -10,7 +10,7 @@ export const NAV_LINKS = [
     href: "/",
     label: "Insideraffärer",
     short: "Affärer",
-    match: (p: string) => p === "/" || is(p, "/trades") || is(p, "/stocks"),
+    match: (p: string) => p === "/" || is(p, "/trades") || is(p, "/aktier"),
   },
   { href: "/blankning", label: "Blankning", short: "Blankning", match: (p: string) => is(p, "/blankning") },
   { href: "/bevakningslista", label: "Bevakningslista", short: "Bevakning", match: (p: string) => is(p, "/bevakningslista") },

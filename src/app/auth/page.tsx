@@ -3,8 +3,19 @@
 import { useRouter } from "next/navigation";
 import Wordmark from "@/components/Wordmark";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/components/Auth";
+
+const noSubscribe = () => () => {};
+
+/** What the visitor was sent here with: a failed Google sign-in or a finished password reset. */
+function useArrivalNotice(): { text: string; ok: boolean } | null {
+    const search = useSyncExternalStore(noSubscribe, () => window.location.search, () => "");
+    const params = new URLSearchParams(search);
+    if (params.get("reset") === "success") return { text: "Lösenordet är ändrat. Du kan nu logga in.", ok: true };
+    if (params.has("error")) return { text: "Google-inloggningen misslyckades. Försök igen.", ok: false };
+    return null;
+}
 
 function GoogleButton() {
     return (
@@ -42,6 +53,7 @@ function Divider() {
 export default function AuthPage() {
     const router = useRouter();
     const { login, register } = useAuth();
+    const notice = useArrivalNotice();
     const [isLogin, setIsLogin] = useState(true);
     const [registeredEmail, setRegisteredEmail] = useState<string | null>(null);
 
@@ -236,6 +248,10 @@ export default function AuthPage() {
                                     />
                                 </div>
 
+                                {notice && !loginError && (
+                                    <div role="status" className={`border px-4 py-3 rounded-xl text-sm ${notice.ok ? "bg-accent-dim border-accent/20 text-ink" : "bg-sell-dim border-sell/20 text-sell"}`}>{notice.text}</div>
+                                )}
+
                                 {loginError && (
                                     <div className="bg-sell-dim border border-sell/20 text-sell px-4 py-3 rounded-xl text-sm">{loginError}</div>
                                 )}
@@ -273,7 +289,7 @@ export default function AuthPage() {
                                         <p className="text-[13px] font-semibold text-muted">Fick du inget mejl?</p>
                                         <ul className="text-[13px] text-faint space-y-1 list-disc list-inside">
                                             <li>Kontrollera din skräppost eller skräppostmapp</li>
-                                            <li>Se till att <span className="text-muted">noreply@aktiekoll.se</span> inte är blockerad</li>
+                                            <li>Se till att mejl från <span className="text-muted">AktieKoll</span> inte är blockerade</li>
                                             <li>Länken är giltig i 24 timmar</li>
                                         </ul>
                                     </div>
@@ -319,7 +335,7 @@ export default function AuthPage() {
                                                 Lösenord
                                             </label>
                                             <input
-                                                type="password" value={regPassword} onChange={(e) => setRegPassword(e.target.value)} required
+                                                type="password" value={regPassword} onChange={(e) => setRegPassword(e.target.value)} required minLength={8}
                                                 className="w-full px-4 py-3 rounded-xl border border-border bg-bg2 text-ink placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/40 focus:border-accent/40 transition text-sm"
                                                 placeholder="••••••••"
                                             />

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Bell, BellOff, ExternalLink } from "lucide-react";
 import { useAuth } from "@/components/Auth";
 import { getFollowedCompanies, unfollowCompany, type FollowedCompany } from "@/lib/api/follows";
+import { displayTicker, stockPath } from "@/lib/stock-url";
 
 export default function BevakningslistaPage() {
     const router = useRouter();
@@ -85,7 +86,7 @@ export default function BevakningslistaPage() {
                             >
                                 <div className="min-w-0">
                                     <Link
-                                        href={`/stocks/${company.code}`}
+                                        href={stockPath(company.code)}
                                         className="group flex items-center gap-1.5"
                                     >
                                         <span className="font-medium text-ink group-hover:text-accent transition-colors truncate">
@@ -93,7 +94,7 @@ export default function BevakningslistaPage() {
                                         </span>
                                         <ExternalLink className="h-3 w-3 text-faint group-hover:text-accent transition-colors shrink-0" />
                                     </Link>
-                                    <p className="text-[13px] text-faint mt-0.5">{company.code}</p>
+                                    <p className="text-[13px] text-faint mt-0.5">{displayTicker(company.code)}</p>
                                 </div>
 
                                 <button

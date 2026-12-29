@@ -2,6 +2,7 @@ export type AuthResponse = { accessToken: string; expiresAt: string | number };
 export type MeResponse = { id?: string; email?: string; displayName?: string };
 
 const API_BASE = '/api';
+const TOO_MANY_ATTEMPTS = 'För många försök. Vänta en minut och försök igen.';
 
 async function handleJson(res: Response) {
     const text = await res.text();
@@ -15,6 +16,7 @@ export async function loginApi(email: string, password: string): Promise<AuthRes
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
     });
+    if (res.status === 429) throw TOO_MANY_ATTEMPTS;
     if (!res.ok) throw (await handleJson(res)) || new Error('Login failed');
     return res.json() as Promise<AuthResponse>;
 }
@@ -26,12 +28,26 @@ export async function registerApi(email: string, password: string, displayName?:
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, displayName }),
     });
-    const data = await res.json();
-    if (!res.ok) throw data as string[];
+    if (res.status === 429) throw [TOO_MANY_ATTEMPTS];
+    const data = await handleJson(res);
+    if (!res.ok) throw data;
     return data;
 }
 
-export async function refreshApi(): Promise<AuthResponse> {
+// Each refresh replaces the session cookie, so two at once would sign the visitor out:
+// the slower one arrives with a cookie that was just used up. Share one request within
+// the tab, and take turns between tabs.
+let refreshing: Promise<AuthResponse> | null = null;
+
+export function refreshApi(): Promise<AuthResponse> {
+    refreshing ??= (navigator.locks
+        ? navigator.locks.request('aktiekoll-refresh', requestRefresh)
+        : requestRefresh()
+    ).finally(() => { refreshing = null; });
+    return refreshing;
+}
+
+async function requestRefresh(): Promise<AuthResponse> {
     const res = await fetch(`${API_BASE}/auth/refresh`, {
         method: 'POST',
         credentials: 'include',
@@ -79,12 +95,12 @@ export async function forgotPasswordApi(email: string) {
     return res.json();
 }
 
-export async function resetPasswordApi(email: string, token: string, newPassword: string) {
+export async function resetPasswordApi(code: string, newPassword: string) {
     const res = await fetch(`${API_BASE}/auth/reset-password`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, token, newPassword }),
+        body: JSON.stringify({ code, newPassword }),
     });
     const data = await handleJson(res);
     if (!res.ok) throw data;
