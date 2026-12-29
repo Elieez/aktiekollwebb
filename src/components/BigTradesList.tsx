@@ -1,14 +1,12 @@
 import Link from "next/link";
 import { InsiderTrade } from "@/lib/types/InsiderTrade";
 import { formatMoney, formatTradeTime, tradeKind } from "@/lib/utils";
+import { stockHref } from "@/lib/stock-url";
 import PanelHeader from "@/components/PanelHeader";
 
 interface TopTradesProps {
   trades: InsiderTrade[];
 }
-
-const stockHref = (symbol?: string | null) =>
-  symbol && symbol !== "UNRESOLVED" ? `/stocks/${symbol.replace(/\.ST$/i, "")}.ST` : undefined;
 
 export default function BigTradesList({ trades }: TopTradesProps) {
   return (

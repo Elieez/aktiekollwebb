@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { InsiderTrade } from "@/lib/types/InsiderTrade";
 import { formatMoney, formatMoneyCompact, formatTradeTime } from "@/lib/utils";
+import { stockHref } from "@/lib/stock-url";
 import PanelHeader from "@/components/PanelHeader";
 import {
   getInsiderTrades,
@@ -43,9 +44,6 @@ const mapPosition = (position: string) =>
   position === 'Annan medlem i bolagets administrations-, lednings- eller kontrollorgan'
     ? 'Övrig i ledningen'
     : position;
-
-const stockHref = (symbol?: string | null) =>
-  symbol && symbol !== 'UNRESOLVED' ? `/stocks/${symbol.replace(/\.ST$/i, '')}.ST` : undefined;
 
 const th = "px-3 py-2.5 text-[13px] font-medium text-faint sm:px-4";
 const td = "px-3 py-3 sm:px-4";

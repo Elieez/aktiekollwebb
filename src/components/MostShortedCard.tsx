@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { cleanCompanyName } from "@/lib/utils";
 import type { ShortListItem } from "@/lib/types/ShortPosition";
-import { formatChange, formatPercent, stockHref, type Tone } from "@/lib/shorts-format";
+import { formatChange, formatPercent, type Tone } from "@/lib/shorts-format";
+import { stockHref } from "@/lib/stock-url";
 import PanelHeader from "@/components/PanelHeader";
 
 // Rising shorts are bad (sell colour), falling are good (buy colour).
