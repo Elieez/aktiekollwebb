@@ -35,3 +35,7 @@ export async function getCompanyByCode(code: string) {
         { next: { revalidate: 3600 } }
     );
 }
+
+export async function getAllCompanies() {
+    return await get<Company[]>("company", { next: { revalidate: 3600 } });
+}

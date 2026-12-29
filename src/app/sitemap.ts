@@ -1,47 +1,28 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { getTradedSymbols } from "@/lib/api/insider-trades";
-import { getMostShorted } from "@/lib/api/short-positions";
+import { getStockIndexOrEmptyInBuild } from "@/lib/api/stock-index";
+import { stockUrl } from "@/lib/stock-url";
 
-export const revalidate = 86400;
+// An hour, so a sitemap built while the backend was unreachable is soon replaced by the full one.
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const now = new Date();
-    const staticPages: MetadataRoute.Sitemap = [
-        { url: SITE_URL,                         lastModified: now, changeFrequency: "daily",   priority: 1 },
-        { url: `${SITE_URL}/blankning`,           lastModified: now, changeFrequency: "daily",   priority: 0.9 },
-        { url: `${SITE_URL}/om`,                 lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-        { url: `${SITE_URL}/anvandarvillkor`,    lastModified: now, changeFrequency: "yearly",  priority: 0.2 },
-        { url: `${SITE_URL}/integritetspolicy`,  lastModified: now, changeFrequency: "yearly",  priority: 0.2 },
+    const stocks = await getStockIndexOrEmptyInBuild();
+    const newestTrade = stocks.reduce<string | null>(
+        (max, s) => (s.lastTradeDate && (!max || s.lastTradeDate > max) ? s.lastTradeDate : max),
+        null
+    );
+    // Google uses lastModified only when it is true, so pages without a known date leave it out.
+    // Only the day: the API marks Swedish local time as UTC, so the clock time would be off.
+    const modified = (date: string | null) => (date ? { lastModified: date.slice(0, 10) } : {});
+
+    return [
+        { url: SITE_URL, ...modified(newestTrade) },
+        { url: `${SITE_URL}/aktier` },
+        { url: `${SITE_URL}/blankning` },
+        { url: `${SITE_URL}/om` },
+        { url: `${SITE_URL}/anvandarvillkor` },
+        { url: `${SITE_URL}/integritetspolicy` },
+        ...stocks.map((s) => ({ url: stockUrl(s.code), ...modified(s.lastTradeDate) })),
     ];
-
-    // Stock pages are the main search-engine landing pages ("insiderhandel <bolag>").
-    // If the backend is unavailable we still serve the static part of the sitemap.
-    const symbols = await getTradedSymbols().catch(() => []);
-    const stockPages: MetadataRoute.Sitemap = symbols.map((s) => ({
-        url: `${SITE_URL}/stocks/${encodeURIComponent(s.symbol)}`,
-        lastModified: new Date(s.lastTradeDate),
-        changeFrequency: "daily",
-        priority: 0.8,
-    }));
-
-    // Shorted stocks may lack insider trades; add them unless already listed. Errors -> skip.
-    const baseOf = (sym: string) => sym.replace(/\.ST$/i, "").toUpperCase();
-    const seen = new Set(symbols.map((s) => baseOf(s.symbol)));
-    const shorted = await getMostShorted("highest", 100);
-    const shortedPages: MetadataRoute.Sitemap = [];
-    for (const item of shorted?.items ?? []) {
-        if (!item.symbol) continue;
-        const symbol = item.symbol.replace(/\.ST$/i, "");
-        if (seen.has(symbol.toUpperCase())) continue;
-        seen.add(symbol.toUpperCase());
-        shortedPages.push({
-            url: `${SITE_URL}/stocks/${encodeURIComponent(symbol)}`,
-            lastModified: now,
-            changeFrequency: "daily",
-            priority: 0.7,
-        });
-    }
-
-    return [...staticPages, ...stockPages, ...shortedPages];
 }
